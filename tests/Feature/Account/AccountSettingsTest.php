@@ -67,6 +67,22 @@ class AccountSettingsTest extends TestCase
         Mail::assertQueued(AccountEmail::class, 1);
     }
 
+    public function test_removing_an_email_sends_nothing_and_does_not_ask_to_verify_it(): void
+    {
+        Mail::fake();
+        $usuario = Usuario::factory()->createOne(['correo' => 'antes@example.test']);
+
+        $this
+            ->actingAs($usuario)
+            ->from(route('configuracion.perfil'))
+            ->put(route('configuracion.perfil.update'), ['campo' => 'correo', 'correo' => ''])
+            ->assertRedirect(route('configuracion.perfil'))
+            ->assertSessionHas('status', 'Información personal actualizada.');
+
+        $this->assertNull($usuario->fresh()->correo);
+        Mail::assertNothingQueued();
+    }
+
     public function test_password_change_requires_the_current_password_and_does_not_mutate_on_failure(): void
     {
         $usuario = Usuario::factory()->clave('correcta')->createOne();

@@ -38,7 +38,7 @@ class AccountSettingsController extends Controller
         Usuario $usuario,
     ): RedirectResponse {
         $field = $request->string('campo')->toString();
-        $emailChanged = false;
+        $verificar = false;
 
         switch ($field) {
             case 'personal':
@@ -55,7 +55,7 @@ class AccountSettingsController extends Controller
 
             case 'correo':
                 $email = $request->filled('correo') ? $request->string('correo')->toString() : null;
-                $emailChanged = $email !== $usuario->correo;
+                $verificar = $email !== null && $email !== $usuario->correo;
                 $usuario->correo = $email;
 
                 break;
@@ -70,13 +70,13 @@ class AccountSettingsController extends Controller
             'Actualizaste '.str_replace('_', ' ', $field).' en SAFEAPP.',
         );
 
-        if ($emailChanged && $usuario->correo) {
+        if ($verificar) {
             $this->sendVerification($usuario);
         }
 
         return back()->with(
             'status',
-            $emailChanged
+            $verificar
                 ? 'Datos actualizados. Revisa tu correo para verificar la nueva dirección.'
                 : 'Información personal actualizada.',
         );
