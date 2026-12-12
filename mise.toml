@@ -1,6 +1,6 @@
 [tools]
-bun = "1.4.4"
-mago = "1.59.0"
+bun = "1.4.5"
+mago = "1.65.1"
 
 # A prebuilt static PHP, so no compiler or -dev libraries are needed. The
 # "common" build carries every extension the app and its tests use.
@@ -10,7 +10,7 @@ url = "https://dl.static-php.dev/static-php-cli/common/php-{{version}}-cli-linux
 checksum = "sha256:517a18e0f0874de35669fe134eb3c52508e128a6d1da5bf890760cb800ada410"
 
 [tools."http:composer"]
-version = "2.11.2"
+version = "2.11.4"
 url = "https://getcomposer.org/download/{{version}}/composer.phar"
-checksum = "sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028"
+checksum = "sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de"
 bin = "composer"
