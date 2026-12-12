@@ -87,9 +87,9 @@ class ExportacionContactoTest extends ExportacionTestCase
      *
      * @param  array<string, mixed>  $atributos
      */
-    private function contacto(Usuario $agente, string $ruc, array $atributos = []): Llamada
+    private function contacto(Usuario $agente, string $ruc, array $atributos = []): void
     {
-        return Llamada::factory()->create([
+        Llamada::factory()->create([
             'id_usuario' => $agente->id_usuario,
             'ruc' => $ruc,
             'fecha' => now(),

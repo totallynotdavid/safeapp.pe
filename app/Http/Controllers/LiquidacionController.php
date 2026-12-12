@@ -57,9 +57,9 @@ class LiquidacionController extends Controller
     }
 
     /**
-     * The window is fecha_actualizacion, the date the list shows. A case must
-     * It must still be in a settleable state after passing validation.
-     * PROCEDE cases can later become CAIDA.
+     * The window is fecha_actualizacion, the date the list shows. Passing
+     * validation is not enough: a PROCEDE case can later become CAIDA, so its
+     * estado must still be settleable.
      *
      * @return Collection<int, NcMovil>
      */

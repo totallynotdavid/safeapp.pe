@@ -28,7 +28,7 @@ class ClienteIdentidadController extends Controller
         $ruc = $request->string('ruc')->toString();
 
         try {
-            AccesoAClientes::resolverOcrear(
+            AccesoAClientes::resolverOCrear(
                 $agente,
                 $ruc,
                 $request->string('razon_social')->trim()->toString(),

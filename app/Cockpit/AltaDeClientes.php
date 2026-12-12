@@ -25,7 +25,7 @@ class AltaDeClientes
     ): Dato {
         return DB::connection()->transaction(
             static function () use ($payload, $tipoData, $agente, $idTienda): Dato {
-                $cliente = AccesoAClientes::resolverOcrear(
+                $cliente = AccesoAClientes::resolverOCrear(
                     $agente,
                     $payload['ruc'],
                     $payload['razon_social'],

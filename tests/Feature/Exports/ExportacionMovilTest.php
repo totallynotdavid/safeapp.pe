@@ -97,9 +97,9 @@ class ExportacionMovilTest extends ExportacionTestCase
      *
      * @param  array<string, mixed>  $atributos
      */
-    private function casoDelMes(string $ruc, array $atributos = []): NcMovil
+    private function casoDelMes(string $ruc, array $atributos = []): void
     {
-        return NcMovil::factory()
+        NcMovil::factory()
             ->deRuc($ruc)
             ->create([
                 'fecha_ingreso' => now(),
