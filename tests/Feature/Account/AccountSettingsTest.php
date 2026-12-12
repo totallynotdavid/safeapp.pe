@@ -109,6 +109,24 @@ class AccountSettingsTest extends TestCase
         ]);
     }
 
+    public function test_a_password_change_ends_the_users_other_sessions_and_keeps_the_current_one(): void
+    {
+        $usuario = Usuario::factory()->clave('correcta')->createOne();
+        $this->actingAs($usuario)->get(route('configuracion.seguridad'))->assertOk();
+        $otroEquipo = session()->all();
+
+        $this->put(route('configuracion.seguridad.update'), [
+            'clave_actual' => 'correcta',
+            'clave' => 'nueva-clave',
+            'clave_confirmation' => 'nueva-clave',
+        ])->assertSessionHas('status', 'Contraseña actualizada.');
+        $this->get(route('configuracion.seguridad'))->assertOk();
+
+        session()->flush();
+        $this->withSession($otroEquipo)->get(route('configuracion.seguridad'))->assertRedirect(route('login'));
+        $this->assertGuest();
+    }
+
     public function test_notification_preferences_are_owned_by_the_authenticated_user_and_returned_to_json_clients(): void
     {
         $usuario = Usuario::factory()->create();

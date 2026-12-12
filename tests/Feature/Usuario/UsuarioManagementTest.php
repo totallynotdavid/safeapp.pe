@@ -6,6 +6,7 @@ use App\Models\Menu;
 use App\Models\Rol;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -108,6 +109,23 @@ class UsuarioManagementTest extends TestCase
         $target->refresh();
         $this->assertNotNull($target->clave);
         $this->assertTrue(password_verify('reemplazo1', $target->clave));
+    }
+
+    public function test_managers_who_replace_their_own_password_stay_signed_in(): void
+    {
+        $manager = $this->manager();
+        $manager->clave = 'original';
+        $manager->save();
+
+        $this->post('/login', ['usuario' => $manager->usuario, 'clave' => 'original'])->assertRedirect();
+        Auth::forgetGuards();
+        $this->put(route('usuarios.update', $manager), [
+            'personal' => $manager->personal,
+            'clave' => 'reemplazo1',
+        ])->assertRedirect(route('equipo.show', $manager));
+        Auth::forgetGuards();
+
+        $this->get(route('usuarios.edit', $manager))->assertOk();
     }
 
     public function test_disabling_another_user_flips_estado(): void

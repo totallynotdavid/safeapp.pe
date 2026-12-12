@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use Illuminate\Contracts\Auth\Authenticatable as UserContract;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Testing\PendingCommand;
 
@@ -13,6 +14,19 @@ abstract class TestCase extends BaseTestCase
 
         // Views under test pull assets through @vite; tests don't build them.
         $this->withoutVite();
+    }
+
+    /**
+     * A test may act as several users over one session. A real sign-in starts a
+     * new session, so the previous user's password hash must not carry over.
+     *
+     * @param  string|null  $guard
+     */
+    public function be(UserContract $user, $guard = null): static
+    {
+        session()->forget('password_hash_web');
+
+        return parent::be($user, $guard);
     }
 
     /**

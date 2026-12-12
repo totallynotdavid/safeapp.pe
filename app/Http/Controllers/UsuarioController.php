@@ -8,6 +8,7 @@ use App\Models\Rol;
 use App\Models\Usuario;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -72,6 +73,12 @@ class UsuarioController extends Controller
         }
 
         $usuario->save();
+
+        // The session keeps the hash of the guard's copy of the user, so a stale
+        // copy would sign managers out after they replace their own password.
+        if ($usuario->id_usuario === Auth::id()) {
+            Auth::setUser($usuario);
+        }
 
         return redirect()
             ->route('equipo.show', $usuario)

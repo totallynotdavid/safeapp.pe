@@ -43,4 +43,5 @@ the account has no password and never matches. The cutover leaves every migrated
 account that way. An operator with the `usuarios.manage` permiso sets a password
 on the Usuarios screen, or anyone with shell access runs
 `php artisan usuario:restablecer-clave <usuario>`, which prints a new random
-password once.
+password once. Changing a password by any of these routes signs the user out of
+every other session on its next request.

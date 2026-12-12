@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->authenticateSessions();
         $middleware->web(append: [EnsureCuentaActiva::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
