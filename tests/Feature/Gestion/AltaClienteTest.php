@@ -88,4 +88,20 @@ class AltaClienteTest extends GestionTestCase
             'id_usuario' => $agente->id_usuario,
         ]);
     }
+
+    public function test_manual_intake_cannot_rewrite_a_record_another_agent_is_working(): void
+    {
+        $titular = $this->agente('gestion.movil');
+        $dato = $this->datoDe($titular, 'MOVIL', ['origen' => AltaDeClientes::ORIGEN, 'q_entel' => 9]);
+        $agente = $this->agente('gestion.movil');
+        AccesoAClientes::otorgar($dato->id_cliente, $agente);
+
+        $this
+            ->actingAs($agente)
+            ->post(route('gestion.movil.agregar.store'), $this->datosValidos(['ruc' => $dato->cliente->ruc]))
+            ->assertSessionHas('error', 'El cliente no está disponible para esta gestión.');
+
+        $this->assertSame(9, $dato->fresh()->q_entel);
+        $this->assertSame([$dato->id_dato], $this->enPoderDe($titular)->modelKeys());
+    }
 }

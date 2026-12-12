@@ -12,7 +12,11 @@ class AltaDeClientes
     // `origen` records provenance; `tipo_data` selects the queue.
     public const ORIGEN = 'INHOUSE';
 
-    /** @param  array{ruc: string, razon_social: string, ...<string, mixed>}  $payload */
+    /**
+     * @param  array{ruc: string, razon_social: string, ...<string, mixed>}  $payload
+     *
+     * @throws ClienteNoDisponible
+     */
     public static function registrar(
         array $payload,
         string $tipoData,
@@ -34,6 +38,11 @@ class AltaDeClientes
                 ];
 
                 $dato = Dato::query()->where($clave)->first() ?? new Dato;
+                $asignacion = $dato->asignacionActiva;
+
+                if ($asignacion !== null && $asignacion->id_usuario !== $agente->id_usuario) {
+                    throw new ClienteNoDisponible;
+                }
 
                 $dato->forceFill([
                     ...$clave,
@@ -47,7 +56,7 @@ class AltaDeClientes
                         : Dato::ESTADO_PENDIENTE,
                 ])->save();
 
-                if ($dato->asignacionActiva === null) {
+                if ($asignacion === null) {
                     AsignacionDato::query()->create([
                         'id_dato' => $dato->id_dato,
                         'id_usuario' => $agente->id_usuario,

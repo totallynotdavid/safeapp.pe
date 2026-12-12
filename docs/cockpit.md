@@ -44,8 +44,9 @@ at the customer, so a contact survives its campaign.
 
 **Registering a customer.** `AltaDeClientes` lets an agent add a customer
 directly. It creates or reuses the `cliente`, upserts an `INHOUSE` `dato`, and
-assigns it to the agent unless it is already assigned. Registering again does
-not reset a record that was already worked.
+assigns it to the agent. Registering again does not reset a record that was
+already worked. When another agent holds the record, it changes nothing and
+raises `ClienteNoDisponible`.
 
 **Line mix.** `Operadores` is the single owner of the carrier list, the
 `q_<carrier>` column naming, and the validation and coercion of the per-carrier
