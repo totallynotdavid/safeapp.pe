@@ -18,8 +18,8 @@ class UpdateValidacionMovilRequest extends Solicitud
             // exists to move cases out of that state.
             'validacion' => ['required', Rule::in([NcMovil::VALIDACION_PROCEDE, NcMovil::VALIDACION_RECHAZADO])],
             'comentario_validador' => ['required', 'string'],
-            'q_lineas' => ['required', 'integer', 'min:1'],
-            'cargo_fijo' => ['required', 'numeric', 'min:0'],
+            'q_lineas' => ['required', 'integer', 'min:1', 'max:100000'],
+            'cargo_fijo' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
         ];
     }
 }

@@ -87,6 +87,18 @@ class RegistroFijaTest extends NotaCargoFijaTestCase
         $this->assertSame('149.90', NcFija::query()->firstOrFail()->cargo_fijo);
     }
 
+    public function test_a_price_the_case_cannot_store_is_refused(): void
+    {
+        $this
+            ->actingAs($this->usuarioCon(self::PERMISO))
+            ->post(route('notas-cargo.fija.store'), $this->payload($this->cliente(), $this->producto(), [
+                'cargo_fijo' => '100000000.00',
+            ]))
+            ->assertSessionHasErrors('cargo_fijo');
+
+        $this->assertSame(0, NcFija::query()->count());
+    }
+
     public function test_a_retired_product_cannot_be_sold(): void
     {
         $ejecutivo = $this->usuarioCon(self::PERMISO);

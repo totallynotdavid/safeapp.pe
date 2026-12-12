@@ -111,6 +111,26 @@ class RegistroMovilTest extends NotaCargoMovilTestCase
             ->assertSessionHasErrors('nivel_negociacion');
     }
 
+    public function test_figures_the_case_cannot_store_are_refused(): void
+    {
+        $ejecutivo = $this->usuarioCon(self::PERMISO);
+        $cliente = $this->cliente();
+        AccesoAClientes::otorgar($cliente, $ejecutivo);
+
+        $this
+            ->actingAs($ejecutivo)
+            ->post(
+                route('notas-cargo.movil.store'),
+                $this->payload($cliente, [
+                    'q_lineas' => 100_001,
+                    'cargo_fijo' => '100000000.00',
+                ]),
+            )
+            ->assertSessionHasErrors(['q_lineas', 'cargo_fijo']);
+
+        $this->assertDatabaseCount('nc_movil', 0);
+    }
+
     public function test_the_second_phone_is_optional(): void
     {
         $cliente = $this->cliente();

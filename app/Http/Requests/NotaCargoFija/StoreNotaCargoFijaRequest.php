@@ -37,6 +37,7 @@ class StoreNotaCargoFijaRequest extends Solicitud
                 'nullable',
                 'numeric',
                 'min:0',
+                'max:99999999.99',
             ],
 
             'modalidad' => [

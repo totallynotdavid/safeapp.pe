@@ -107,6 +107,21 @@ class ValidacionMovilTest extends NotaCargoMovilTestCase
         $this->assertSame('PRIMERA DECISION', $cargo->fresh()->comentario_validador);
     }
 
+    public function test_figures_the_case_cannot_store_are_refused(): void
+    {
+        $cargo = $this->casoPendiente(Usuario::factory()->create());
+
+        $this
+            ->actingAs($this->usuarioCon(self::PERMISO))
+            ->put(route('notas-cargo.movil.validacion.update', $cargo), [
+                'validacion' => NcMovil::VALIDACION_PROCEDE,
+                'comentario_validador' => 'CONFORME',
+                'q_lineas' => 100_001,
+                'cargo_fijo' => '100000000.00',
+            ])
+            ->assertSessionHasErrors(['q_lineas', 'cargo_fijo']);
+    }
+
     public function test_leaving_a_case_pending_is_not_a_decision(): void
     {
         $cargo = $this->casoPendiente(Usuario::factory()->create());

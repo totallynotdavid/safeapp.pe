@@ -24,7 +24,7 @@ final class FormatoDeImportacion
         return ['ruc', 'tipo_data', 'origen'];
     }
 
-    /** @return array<string, string> */
+    /** @return array<string, string|list<string>> */
     public static function reglas(): array
     {
         return [
@@ -36,7 +36,7 @@ final class FormatoDeImportacion
             'origen' => 'required|string|max:100',
             'zonal' => 'nullable|string|max:100',
             'nodo' => 'nullable|string',
-            ...array_fill_keys(self::carriers(), 'nullable|integer|min:0'),
+            ...Operadores::reglas(),
         ];
     }
 

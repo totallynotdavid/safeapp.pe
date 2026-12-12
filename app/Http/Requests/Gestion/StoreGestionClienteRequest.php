@@ -11,7 +11,7 @@ class StoreGestionClienteRequest extends FormRequest
     {
         return [
             'ruc' => ['required', 'digits:11'],
-            'razon_social' => ['required', 'string', 'max:255'],
+            'razon_social' => ['required', 'string', 'max:250'],
             'zonal' => ['nullable', 'string', 'max:100'],
             ...Operadores::reglas(),
         ];

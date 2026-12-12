@@ -104,4 +104,12 @@ class AltaClienteTest extends GestionTestCase
         $this->assertSame(9, $dato->fresh()->q_entel);
         $this->assertSame([$dato->id_dato], $this->enPoderDe($titular)->modelKeys());
     }
+
+    public function test_manual_intake_refuses_a_name_longer_than_the_customer_record_holds(): void
+    {
+        $this
+            ->actingAs($this->agente('gestion.movil'))
+            ->post(route('gestion.movil.agregar.store'), $this->datosValidos(['razon_social' => str_repeat('A', 251)]))
+            ->assertSessionHasErrors('razon_social');
+    }
 }

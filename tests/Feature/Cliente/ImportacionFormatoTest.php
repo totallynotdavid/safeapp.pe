@@ -104,6 +104,9 @@ class ImportacionFormatoTest extends TestCase
             'a segment with no queue' => ["ruc;tipo_data;origen\n20123456789;CONVERGENTE;CAMPAÑA JULIO"],
             // The pool picker groups by origen and skips nulls.
             'a client without an origen' => ["ruc;tipo_data;origen\n20123456789;MOVIL;"],
+            'a line count no customer has' => [
+                "ruc;tipo_data;origen;q_entel\n20123456789;MOVIL;CAMPAÑA JULIO;9999999999",
+            ],
             // The unique index does not catch this: the upsert would keep the
             // last copy and report success.
             'a ruc repeated inside the file' => [

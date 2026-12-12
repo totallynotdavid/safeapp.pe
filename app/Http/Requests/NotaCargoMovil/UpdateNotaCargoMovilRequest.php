@@ -16,8 +16,8 @@ class UpdateNotaCargoMovilRequest extends Solicitud
     public function rules(): array
     {
         return [
-            'q_lineas' => ['required', 'integer', 'min:1'],
-            'cargo_fijo' => ['required', 'numeric', 'min:0'],
+            'q_lineas' => ['required', 'integer', 'min:1', 'max:100000'],
+            'cargo_fijo' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
             'telefono1' => ['required', 'string', 'max:50'],
             'telefono2' => ['nullable', 'string', 'max:50'],
             'nivel_negociacion' => ['required', Rule::in(NcMovil::NIVELES_NEGOCIACION)],
