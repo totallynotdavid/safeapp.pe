@@ -53,6 +53,26 @@ class ImportacionFormatoTest extends TestCase
         $this->assertSame(3, $dato->q_movistar);
     }
 
+    public function test_it_loads_the_windows_1252_file_that_excel_writes_by_default(): void
+    {
+        $this
+            ->actingAs($this->cargador())
+            ->post(route('clientes.importar.store'), [
+                'archivo' => $this->csv((string) mb_convert_encoding(
+                    self::ENCABEZADO."\n20123456789;PEÑA SAC;MOVIL;CAMPAÑA JULIO;LIMA;;3;1;0;0",
+                    'Windows-1252',
+                    'UTF-8',
+                )),
+            ])
+            ->assertRedirect();
+
+        $cliente = Cliente::porRuc('20123456789');
+
+        $this->assertNotNull($cliente);
+        $this->assertSame('PEÑA SAC', $cliente->razon_social);
+        $this->assertSame('CAMPAÑA JULIO', $cliente->datos()->sole()->origen);
+    }
+
     public function test_it_loads_a_comma_file_too(): void
     {
         $this

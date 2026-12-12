@@ -6,13 +6,15 @@ use Generator;
 use RuntimeException;
 
 /**
- * Two Excel quirks are handled here rather than in every caller:
+ * Three Excel quirks are handled here rather than in every caller:
  *
  * - Excel on a Spanish locale writes semicolon-separated files, English writes
  *   commas, and neither announces which. The delimiter is taken from whichever
  *   character appears more often in the header line.
  * - Excel prefixes a UTF-8 BOM, which would otherwise become part of the first
  *   header name and make that column silently unfindable.
+ * - Excel's plain "CSV" format is Windows-1252, not UTF-8, so an Ñ or an accent
+ *   arrives as a byte that is not valid UTF-8.
  */
 final class LectorCsv
 {
@@ -88,9 +90,16 @@ final class LectorCsv
     private static function celdas(array $campos): array
     {
         return array_values(array_map(
-            static fn (mixed $campo): ?string => is_string($campo) ? $campo : null,
+            static fn (mixed $campo): ?string => is_string($campo) ? self::utf8($campo) : null,
             $campos,
         ));
+    }
+
+    private static function utf8(string $campo): string
+    {
+        return mb_check_encoding($campo, 'UTF-8')
+            ? $campo
+            : (string) mb_convert_encoding($campo, 'UTF-8', 'Windows-1252');
     }
 
     private static function delimitadorDe(string $encabezado): string
