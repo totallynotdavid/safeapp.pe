@@ -149,6 +149,21 @@ class LoginTest extends TestCase
             ->assertTooManyRequests();
 
         $this->assertGuest();
+
+        // An office shares one address, so one person's mistakes must not lock
+        // out the rest.
+        $companera = Usuario::factory()->createOne(['usuario' => 'agente2']);
+        $this->post('/login', ['usuario' => 'agente2', 'clave' => UsuarioFactory::CLAVE])->assertRedirect();
+        $this->assertAuthenticatedAs($companera);
+    }
+
+    public function test_sign_in_attempts_from_one_address_are_limited_across_usernames(): void
+    {
+        for ($i = 0; $i < 60; $i++) {
+            $this->post('/login', ['usuario' => "agente{$i}", 'clave' => 'mala'])->assertSessionHasErrors('usuario');
+        }
+
+        $this->post('/login', ['usuario' => 'otro', 'clave' => 'mala'])->assertTooManyRequests();
     }
 
     public function test_logout_ends_the_session(): void

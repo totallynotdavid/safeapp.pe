@@ -45,3 +45,7 @@ on the Usuarios screen, or anyone with shell access runs
 `php artisan usuario:restablecer-clave <usuario>`, which prints a new random
 password once. Changing a password by any of these routes signs the user out of
 every other session on its next request.
+
+**Sign-in limits.** The `login` rate limiter in `AppServiceProvider` allows 5
+attempts a minute for one username from one address, and 60 a minute from one
+address across all usernames.
