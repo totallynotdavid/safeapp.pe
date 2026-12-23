@@ -39,8 +39,9 @@ fmt-check: ## Check PHP formatting without modifying files (for CI)
 lint: ## Lint the app's PHP code with Mago
 	$(MISE) mago lint
 
-analyze: ## Run Mago's static analysis (type errors, bugs)
+analyze: ## Run Mago's static analysis and layer rules
 	$(MISE) mago analyze
+	$(MISE) mago guard --perimeter
 
 test: ## Run the Laravel app's test suite
 	$(MISE) php artisan test

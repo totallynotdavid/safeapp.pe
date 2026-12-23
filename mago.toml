@@ -56,3 +56,17 @@ assertion-style = { enabled = false }
 # tests spend theirs on one method per CRUD/permission scenario for a screen.
 # Both track framework/test shape, not unrelated concerns piling up.
 too-many-methods = { exclude = ["app/Models/*.php", "tests/**/*.php"] }
+
+# Domain code must run from a command or a test with no request, so only the
+# HTTP, provider and view layers may depend on App\Http.
+[[guard.perimeter.restrictions]]
+dependency = "App\\Http\\"
+deny-from = [
+    "App\\Cockpit\\",
+    "App\\Cutover\\",
+    "App\\Models\\",
+    "App\\Policies\\",
+    "App\\Services\\",
+    "App\\Support\\",
+]
+reason = "Domain code does not depend on the HTTP layer."

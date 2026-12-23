@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Http\Controllers\GestionController;
 use App\Models\Cliente;
 use App\Models\Dato;
 use App\Models\Usuario;
@@ -15,7 +14,7 @@ class DatoPolicy
     // cliente the agent may see.
     public function view(Usuario $user, Dato $dato): Response
     {
-        $permiso = GestionController::PERMISOS[$dato->tipo_data] ?? null;
+        $permiso = Dato::PERMISOS[$dato->tipo_data] ?? null;
 
         if ($permiso === null) {
             return Response::denyAsNotFound();

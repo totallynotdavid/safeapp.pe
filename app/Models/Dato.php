@@ -43,6 +43,11 @@ class Dato extends Model
     // the record. Where a customer came from goes in `origen`.
     public const TIPOS_DATA = ['MOVIL', 'FIJA'];
 
+    public const PERMISOS = [
+        'MOVIL' => 'gestion.movil',
+        'FIJA' => 'gestion.fija',
+    ];
+
     public $timestamps = false;
 
     protected $table = 'datos';

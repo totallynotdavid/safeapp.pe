@@ -23,11 +23,6 @@ class GestionController extends Controller
 {
     private const POR_PAGINA = 50;
 
-    public const PERMISOS = [
-        'MOVIL' => 'gestion.movil',
-        'FIJA' => 'gestion.fija',
-    ];
-
     public function index(Request $request, #[CurrentUser] Usuario $agente, string $tipo): View
     {
         $busqueda = $request->string('buscar')->trim()->limit(100)->toString();
@@ -132,7 +127,7 @@ class GestionController extends Controller
 
     private function autorizarTipo(Usuario $agente, string $tipo): void
     {
-        $permiso = self::PERMISOS[$tipo] ?? null;
+        $permiso = Dato::PERMISOS[$tipo] ?? null;
 
         if ($permiso === null) {
             abort(404);

@@ -7,7 +7,7 @@
         "build": "vite build",
         "dev": "vite",
         "fix": "mago format",
-        "lint": "mago format --check && mago lint && mago analyze",
+        "lint": "mago format --check && mago lint && mago analyze && mago guard --perimeter",
         "test": "php artisan test"
     },
     "devDependencies": {

@@ -18,8 +18,9 @@ version there only. It installs the Composer and Bun dependencies, prepares the
 Laravel environment, then runs `bun run check`.
 
 `bun run fix` formats the PHP code with Mago. `bun run lint` checks formatting,
-runs Mago's linter, and runs static analysis. `bun run test` runs the Laravel
-test suite.
+runs Mago's linter, static analysis and the layer rules in
+[`mago.toml`](../mago.toml), which keep domain code free of the HTTP layer.
+`bun run test` runs the Laravel test suite.
 
 ## Tests
 
