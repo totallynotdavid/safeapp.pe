@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Cockpit\AccesoAClientes;
 use App\Http\Requests\Quiebre\StoreQuiebreRegistroRequest;
 use App\Http\Requests\Quiebre\UpdateQuiebreSeguimientoRequest;
 use App\Models\Cliente;
@@ -72,8 +71,6 @@ class QuiebreRegistroController extends Controller
             : 'NO';
         $quiebre->fecha_registro = now()->toDateString();
         $quiebre->save();
-
-        AccesoAClientes::otorgar((int) $quiebre->id_cliente, $agente);
 
         return redirect()
             ->route('quiebres.registro.index')

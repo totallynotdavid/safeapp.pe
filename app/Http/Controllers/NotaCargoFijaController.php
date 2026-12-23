@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Cockpit\AccesoAClientes;
 use App\Exports\ReporteNotaCargoFija;
 use App\Http\FiltroPeriodo;
 use App\Http\Requests\NotaCargoFija\StoreNotaCargoFijaRequest;
@@ -84,8 +83,6 @@ class NotaCargoFijaController extends Controller
         $cargo->id_supervisor = $agente->id_supervisor;
         $cargo->fecha_ingreso = now()->toDateString();
         $cargo->save();
-
-        AccesoAClientes::otorgar((int) $cargo->id_cliente, $agente);
 
         return redirect()
             ->route('notas-cargo.fija.index')

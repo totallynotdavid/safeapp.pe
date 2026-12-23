@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Cockpit\AccesoAClientes;
 use App\Exports\ReporteNotaCargoMovil;
 use App\Http\FiltroPeriodo;
 use App\Http\Requests\NotaCargoMovil\StoreNotaCargoMovilRequest;
@@ -70,7 +69,6 @@ class NotaCargoMovilController extends Controller
         $cargo->fecha_ingreso = now()->toDateString();
         $cargo->id_cartera = $request->integer('id_cartera');
         $cargo->save();
-        AccesoAClientes::otorgar((int) $cargo->id_cliente, $agente);
 
         return redirect()
             ->route('notas-cargo.movil.index')
