@@ -1,11 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Gestión '.mb_strtolower($tipo))
+@php
+    $tipoLabel = mb_strtolower(\App\Support\EtiquetasDeDominio::texto($tipo, 'servicio'));
+@endphp
+
+@section('title', 'Gestión '.$tipoLabel)
 @section('page', 'true')
 
 @section('content')
     @php
-        $tipoLabel = mb_strtolower($tipo);
         $originOptions = $origenes->map(fn ($disponible) => [
             'value' => $disponible->origen,
             'label' => $disponible->origen.' ('.$disponible->disponibles.' disponibles)',
