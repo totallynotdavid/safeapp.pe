@@ -38,6 +38,11 @@ The web server must be able to write to `storage/` and `bootstrap/cache/`.
 
 6. Load the data. To bring over the pre-rewrite database, follow the
    [cutover runbook](cutover.md), which also migrates.
+7. Cache the configuration, routes and views:
+
+    ```sh
+    php artisan optimize
+    ```
 
 ## Environment
 
