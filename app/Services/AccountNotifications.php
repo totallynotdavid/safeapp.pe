@@ -6,7 +6,8 @@ use App\Mail\AccountEmail;
 use App\Models\NotificacionUsuario;
 use App\Models\Usuario;
 use Illuminate\Support\Facades\Mail;
-use Throwable;
+
+use function Illuminate\Support\defer;
 
 class AccountNotifications
 {
@@ -31,15 +32,19 @@ class AccountNotifications
             : $preferences->correo_cuenta ?? true;
 
         if ($emailEnabled && $usuario->correo && $usuario->correo_verificado_en) {
-            try {
-                Mail::to($usuario->correo)->queue(
-                    new AccountEmail($title, $title, $description),
-                );
-            } catch (Throwable $exception) {
-                report($exception);
-            }
+            $this->enviar($usuario->correo, new AccountEmail($title, $title, $description));
         }
 
         return $notification;
+    }
+
+    /**
+     * Sent after the response, because production runs no queue worker and a
+     * queued message would never leave. A failed send is reported and does not
+     * fail the request.
+     */
+    public function enviar(string $correo, AccountEmail $email): void
+    {
+        defer(static fn () => Mail::to($correo)->send($email));
     }
 }

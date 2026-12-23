@@ -41,10 +41,10 @@ class AccountSettingsTest extends TestCase
             'categoria' => 'cuenta',
             'titulo' => 'Información personal actualizada',
         ]);
-        Mail::assertNothingQueued();
+        Mail::assertNothingOutgoing();
     }
 
-    public function test_changing_an_email_requires_reverification_and_queues_a_verification_message(): void
+    public function test_changing_an_email_requires_reverification_and_sends_a_verification_message(): void
     {
         Mail::fake();
         $usuario = Usuario::factory()->create([
@@ -64,7 +64,7 @@ class AccountSettingsTest extends TestCase
 
         $this->assertSame('despues@example.test', $usuario->fresh()->correo);
         $this->assertNull($usuario->fresh()->correo_verificado_en);
-        Mail::assertQueued(AccountEmail::class, 1);
+        Mail::assertSent(AccountEmail::class, 1);
     }
 
     public function test_removing_an_email_sends_nothing_and_does_not_ask_to_verify_it(): void
@@ -80,7 +80,7 @@ class AccountSettingsTest extends TestCase
             ->assertSessionHas('status', 'Información personal actualizada.');
 
         $this->assertNull($usuario->fresh()->correo);
-        Mail::assertNothingQueued();
+        Mail::assertNothingOutgoing();
     }
 
     public function test_password_change_requires_the_current_password_and_does_not_mutate_on_failure(): void

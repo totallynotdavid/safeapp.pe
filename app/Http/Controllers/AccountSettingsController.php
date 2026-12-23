@@ -15,7 +15,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
@@ -212,18 +211,15 @@ class AccountSettingsController extends Controller
             ],
         );
 
-        try {
-            Mail::to($usuario->correo)->queue(
-                new AccountEmail(
-                    'Verifica tu correo de SAFEAPP',
-                    'Verifica tu correo',
-                    'Confirma que controlas esta dirección para recibir avisos de cuenta y seguridad.',
-                    $url,
-                    'Verificar correo',
-                ),
-            );
-        } catch (\Throwable $exception) {
-            report($exception);
-        }
+        $this->notifications->enviar(
+            (string) $usuario->correo,
+            new AccountEmail(
+                'Verifica tu correo de SAFEAPP',
+                'Verifica tu correo',
+                'Confirma que controlas esta dirección para recibir avisos de cuenta y seguridad.',
+                $url,
+                'Verificar correo',
+            ),
+        );
     }
 }
