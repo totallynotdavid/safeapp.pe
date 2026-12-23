@@ -63,6 +63,14 @@ them. Components come first, so a layout or page rule of equal weight wins.
 Another component changes one only from outside, with a `class` for layout or a
 custom property the component reads, such as `--item-padding-block`.
 
+## Scripts
+
+[`resources/js/`](../resources/js/) holds one file per component, and
+[`app.js`](../resources/js/app.js) imports them. A script finds its component by
+a `data-` attribute in the Blade file. Every dialog uses `dialog.js`:
+`data-dialog-open` names the dialog a button opens, `data-dialog-close` closes
+it, and `data-dialog-focus` marks the element that takes focus.
+
 ## Detail by concern
 
 - [Glossary](glossary.md): the Spanish business terms used across the code and

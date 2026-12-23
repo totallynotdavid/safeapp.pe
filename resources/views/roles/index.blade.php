@@ -37,7 +37,7 @@
                                                     @method('DELETE')
                                                 </form>
                                                 <x-ui.button type="button" variant="destructive" size="sm" :disabled="$rol->usuarios_count > 0"
-                                                    data-alert-dialog-open="{{ $deleteDialogId }}"
+                                                    data-dialog-open="{{ $deleteDialogId }}"
                                                     aria-haspopup="dialog"
                                                         title="{{ $rol->usuarios_count > 0 ? 'Tiene usuarios asignados' : '' }}">
                                                     Eliminar

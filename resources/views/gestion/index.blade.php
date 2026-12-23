@@ -23,7 +23,7 @@
             <x-ui.icon-button :href="route($rutaBase.'.agregar')" label="Agregar cliente" variant="ghost">
                 <x-ui.icon name="user-plus" size="sm" />
             </x-ui.icon-button>
-            <x-ui.icon-button label="Devolver pendientes" variant="ghost" data-alert-dialog-open="{{ $releaseDialogId }}">
+            <x-ui.icon-button label="Devolver pendientes" variant="ghost" data-dialog-open="{{ $releaseDialogId }}">
                 <x-ui.icon name="arrow-uturn-left" size="sm" />
             </x-ui.icon-button>
             <x-ui.button type="button" variant="primary" :disabled="$origenes->isEmpty()"

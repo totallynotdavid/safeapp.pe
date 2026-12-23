@@ -1,4 +1,10 @@
-import "./shell";
+import "./side-nav";
+import "./mobile-nav";
+import "./dialog";
+import "./toast";
+import "./selector";
+import "./auto-submit";
+import "./store-assignment";
 import "./date-input";
 import "./file-input";
 import "./settings-switch";

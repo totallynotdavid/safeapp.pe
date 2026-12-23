@@ -19,7 +19,7 @@
     role="alertdialog"
     aria-labelledby="{{ $titleId }}"
     aria-describedby="{{ $descriptionId }}"
-    data-alert-dialog
+    data-dialog
 >
     <div class="dialog__inner">
         <div class="layout" data-height="auto">
@@ -45,7 +45,8 @@
                         <x-ui.button
                             type="button"
                             variant="ghost"
-                            data-alert-dialog-cancel
+                            data-dialog-close
+                            data-dialog-focus
                         >
                             {{ $cancelLabel }}
                         </x-ui.button>

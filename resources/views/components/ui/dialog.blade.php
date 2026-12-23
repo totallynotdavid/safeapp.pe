@@ -26,7 +26,7 @@
                 <div class="layout-header__inner">
                     <div class="dialog__header">
                         <div class="dialog__title-wrapper">
-                            <x-ui.heading level="2" :id="$titleId" tabindex="-1" data-dialog-title>{{ $title }}</x-ui.heading>
+                            <x-ui.heading level="2" :id="$titleId" tabindex="-1" data-dialog-focus>{{ $title }}</x-ui.heading>
                         </div>
                         <x-ui.icon-button label="Cerrar" variant="ghost" size="md" data-dialog-close>
                             <x-ui.icon name="x-mark" size="sm" />
