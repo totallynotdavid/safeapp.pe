@@ -60,20 +60,37 @@ class DistribucionDeDatos
         int $idAgente,
         string $tipoData,
     ): int {
-        // Managed records stay assigned so their activity keeps an owner.
-        $pendientes = Dato::query()
-            ->where('estado', Dato::ESTADO_PENDIENTE)
-            ->where('tipo_data', $tipoData)
-            ->select('id_dato');
+        return DB::connection()->transaction(
+            static function () use ($idAgente, $tipoData): int {
+                // Managed records stay assigned so their activity keeps an owner.
+                // The lock holds off a contact being saved on one of these records.
+                $pendientes = Dato::query()
+                    ->where('estado', Dato::ESTADO_PENDIENTE)
+                    ->where('tipo_data', $tipoData)
+                    ->whereHas(
+                        'asignacionActiva',
+                        static fn (Builder $asignacion): Builder => $asignacion->where('id_usuario', $idAgente),
+                    )
+                    ->lockForUpdate()
+                    ->get(['id_dato', 'id_cliente']);
 
-        return AsignacionDato::query()
-            ->where('id_usuario', $idAgente)
-            ->where('activa', AsignacionDato::ACTIVA)
-            ->whereIn('id_dato', $pendientes)
-            ->update([
-                'activa' => null,
-                'fecha_liberacion' => now()->toDateString(),
-            ]);
+                $liberados = AsignacionDato::query()
+                    ->where('id_usuario', $idAgente)
+                    ->where('activa', AsignacionDato::ACTIVA)
+                    ->whereIn('id_dato', $pendientes->pluck('id_dato'))
+                    ->update([
+                        'activa' => null,
+                        'fecha_liberacion' => now()->toDateString(),
+                    ]);
+
+                AccesoAClientes::revocarSinTrabajo(
+                    array_values($pendientes->map(static fn (Dato $dato): int => $dato->id_cliente)->all()),
+                    $idAgente,
+                );
+
+                return $liberados;
+            },
+        );
     }
 
     /** @param  list<int>  $idsDato */

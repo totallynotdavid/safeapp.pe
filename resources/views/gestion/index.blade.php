@@ -114,7 +114,7 @@
     <x-ui.alert-dialog
         :id="$releaseDialogId"
         title="¿Devolver todos sus pendientes?"
-        description="Los clientes {{ $tipoLabel }} que todavía no gestionó volverán a la cola y podrán asignarse a otro agente."
+        description="Los clientes {{ $tipoLabel }} que todavía no gestionó volverán a la cola y podrán asignarse a otro agente. Usted dejará de tener acceso a los que nunca trabajó."
         action-label="Devolver pendientes"
         action-variant="destructive"
         :form="$releaseFormId"

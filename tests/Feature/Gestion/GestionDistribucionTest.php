@@ -2,10 +2,16 @@
 
 namespace Tests\Feature\Gestion;
 
+use App\Cockpit\AccesoAClientes;
 use App\Cockpit\DistribucionDeDatos;
 use App\Models\AsignacionDato;
+use App\Models\Cliente;
 use App\Models\Dato;
+use App\Models\Llamada;
 use App\Models\Menu;
+use App\Models\NcFija;
+use App\Models\NcMovil;
+use App\Models\Quiebre;
 use App\Models\Usuario;
 
 class GestionDistribucionTest extends GestionTestCase
@@ -137,6 +143,34 @@ class GestionDistribucionTest extends GestionTestCase
         $this->assertSame($agente->id_usuario, $gestionado->fresh()->asignacionActiva?->id_usuario);
         // The hold is closed, not erased: who held what stays on the record.
         $this->assertNotNull($pendiente->asignaciones()->first()->fecha_liberacion);
+    }
+
+    public function test_releasing_ends_access_only_to_customers_the_agent_never_worked(): void
+    {
+        $agente = $this->agente('gestion.movil');
+        $otro = $this->agente('gestion.movil');
+        $sinTrabajo = $this->datoDe($agente)->id_cliente;
+        AccesoAClientes::otorgar($sinTrabajo, $otro);
+        // Another agent's contact is not this agent's work.
+        Llamada::factory()->create(['id_cliente' => $sinTrabajo, 'id_usuario' => $otro->id_usuario]);
+
+        $conservados = [];
+        foreach ([Llamada::class, NcMovil::class, NcFija::class, Quiebre::class] as $trabajo) {
+            $idCliente = $this->datoDe($agente)->id_cliente;
+            $conservados[] = $idCliente;
+            $trabajo::factory()->create(['id_cliente' => $idCliente, 'id_usuario' => $agente->id_usuario]);
+        }
+        $enOtraCola = $this->datoDe($agente)->id_cliente;
+        $this->datoDe($agente, 'FIJA', ['id_cliente' => $enOtraCola]);
+        $conservados[] = $enOtraCola;
+
+        $this->actingAs($agente)->post(route('gestion.movil.liberar'))->assertRedirect();
+
+        $this->assertEqualsCanonicalizing(
+            $conservados,
+            Cliente::visiblePara($agente)->pluck('id_cliente')->all(),
+        );
+        $this->assertTrue(Cliente::visiblePara($otro)->whereKey($sinTrabajo)->exists());
     }
 
     public function test_releasing_leaves_the_other_segment_alone(): void

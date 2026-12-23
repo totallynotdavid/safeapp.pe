@@ -31,7 +31,8 @@ selection runs with `lockForUpdate` inside a transaction, so two concurrent
 requests cannot draw the same records. Each draw writes an `asignacion_datos`
 row and grants the agent access to the customer. Releasing returns only the
 records still pending. Managed records stay assigned so their activity keeps an
-owner.
+owner. Releasing also ends the agent's access to those customers, except the
+ones they have worked or still hold in the other segment.
 
 **Queue.** `Dato::scopeEnCola` selects an agent's pending records for one
 segment under their active tienda. A record assigned under a tienda the agent no

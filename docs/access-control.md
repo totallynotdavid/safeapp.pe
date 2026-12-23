@@ -32,8 +32,10 @@ id.
 - `UsuarioPolicy` stops an operator from disabling their own account.
 
 **Customer visibility.** `cliente_acceso` records which users may see which
-customers. `Cliente::visiblePara` filters on it. `AccesoAClientes` grants access
-and resolves a RUC for a user. A RUC that exists but is not visible to the user
+customers. `Cliente::visiblePara` filters on it. `AccesoAClientes` grants and
+withdraws access and resolves a RUC for a user. An agent who returns a batch
+keeps access only to the customers they have worked, meaning a contact, a nota
+de cargo or a quiebre of their own, or still hold. A RUC that exists but is not visible to the user
 raises `ClienteNoDisponible`, whose message does not say why. That keeps one
 executive's history from leaking to another.
 

@@ -4,7 +4,13 @@ namespace App\Cockpit;
 
 use App\Models\AccesoCliente;
 use App\Models\Cliente;
+use App\Models\Dato;
+use App\Models\Llamada;
+use App\Models\NcFija;
+use App\Models\NcMovil;
+use App\Models\Quiebre;
 use App\Models\Usuario;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 final class AccesoAClientes
@@ -23,6 +29,37 @@ final class AccesoAClientes
             'id_cliente' => $clienteId,
             'id_usuario' => $usuarioId,
         ]);
+    }
+
+    /**
+     * Withdraws a user's access to the given customers, except those the user
+     * has worked (a contact, a nota de cargo or a quiebre) or still holds.
+     *
+     * @param  list<int>  $idsCliente
+     */
+    public static function revocarSinTrabajo(array $idsCliente, int $idUsuario): void
+    {
+        $accesos = AccesoCliente::query()
+            ->where('id_usuario', $idUsuario)
+            ->whereIn('id_cliente', $idsCliente)
+            ->whereNotIn(
+                'id_cliente',
+                Dato::query()
+                    ->whereHas(
+                        'asignacionActiva',
+                        static fn (Builder $asignacion): Builder => $asignacion->where('id_usuario', $idUsuario),
+                    )
+                    ->select('id_cliente'),
+            );
+
+        foreach ([Llamada::class, NcMovil::class, NcFija::class, Quiebre::class] as $trabajo) {
+            $accesos->whereNotIn(
+                'id_cliente',
+                $trabajo::query()->where('id_usuario', $idUsuario)->select('id_cliente'),
+            );
+        }
+
+        $accesos->delete();
     }
 
     /** @throws ClienteNoDisponible */
