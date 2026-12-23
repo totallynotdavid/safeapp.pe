@@ -1,0 +1,55 @@
+@layer base {
+    .settings-layout {
+        height: 100dvh;
+        min-height: 100dvh;
+        background-color: var(--color-background-surface);
+    }
+
+    .settings-layout__panel {
+        box-sizing: border-box;
+        width: 320px;
+        flex-shrink: 0;
+        overflow: auto;
+        border-inline-end: var(--border-width) solid var(--color-border);
+    }
+
+    .settings-layout__content {
+        background-color: var(--color-background-surface);
+    }
+
+    .settings-mobile-toolbar,
+    .settings-layout__mobile-nav {
+        display: none;
+    }
+
+    .settings-layout__landing,
+    .settings-layout__welcome {
+        height: 100%;
+    }
+
+    .settings-layout__welcome {
+        box-sizing: border-box;
+        padding: var(--spacing-8);
+    }
+
+    @media (max-width: 768px) {
+        .settings-layout__panel {
+                display: none;
+            }
+
+        .settings-layout__welcome {
+                display: none;
+            }
+
+        .settings-layout__mobile-nav {
+                display: block;
+            }
+
+        .settings-mobile-toolbar {
+                display: flex;
+                min-height: var(--size-element-lg);
+                align-items: center;
+                gap: var(--spacing-2);
+            }
+    }
+}

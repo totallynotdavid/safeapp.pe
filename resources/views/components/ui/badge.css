@@ -1,0 +1,87 @@
+@layer base {
+    .badge {
+        display: inline-flex;
+        height: var(--spacing-5);
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-1);
+        padding-inline: var(--spacing-2);
+        border-radius: var(--radius-full);
+        background-color: var(--color-neutral);
+        color: var(--color-text-primary);
+        font-size: var(--text-supporting-size);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--text-supporting-leading);
+        white-space: nowrap;
+    }
+
+    .badge[data-variant="neutral"] {
+        background-color: var(--color-background-gray);
+        color: var(--color-text-gray);
+    }
+
+    .badge[data-variant="info"] {
+        background-color: light-dark(#0074e2, #6d9cfe);
+        color: light-dark(#ffffff, #171717);
+    }
+
+    .badge[data-variant="success"] {
+        background-color: light-dark(#198100, #64af4c);
+        color: light-dark(#ffffff, #171717);
+    }
+
+    .badge[data-variant="warning"] {
+        background-color: #ffce2f;
+        color: #171717;
+    }
+
+    .badge[data-variant="error"] {
+        background-color: light-dark(#e33f4a, #ff705d);
+        color: light-dark(#ffffff, #171717);
+    }
+
+    .badge[data-variant="blue"] {
+        background-color: var(--color-background-blue);
+        color: var(--color-text-blue);
+    }
+
+    .badge[data-variant="cyan"] {
+        background-color: var(--color-background-cyan);
+        color: var(--color-text-cyan);
+    }
+
+    .badge[data-variant="green"] {
+        background-color: var(--color-background-green);
+        color: var(--color-text-green);
+    }
+
+    .badge[data-variant="orange"] {
+        background-color: var(--color-background-orange);
+        color: var(--color-text-orange);
+    }
+
+    .badge[data-variant="pink"] {
+        background-color: var(--color-background-pink);
+        color: var(--color-text-pink);
+    }
+
+    .badge[data-variant="purple"] {
+        background-color: var(--color-background-purple);
+        color: var(--color-text-purple);
+    }
+
+    .badge[data-variant="red"] {
+        background-color: var(--color-background-red);
+        color: var(--color-text-red);
+    }
+
+    .badge[data-variant="teal"] {
+        background-color: var(--color-background-teal);
+        color: var(--color-text-teal);
+    }
+
+    .badge[data-variant="yellow"] {
+        background-color: var(--color-background-yellow);
+        color: var(--color-text-yellow);
+    }
+}

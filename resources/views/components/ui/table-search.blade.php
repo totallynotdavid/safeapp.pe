@@ -14,7 +14,7 @@
     @endforeach
 
     <label class="visually-hidden" for="{{ $name }}">{{ $label }}</label>
-    <div class="text-input" data-size="md">
+    <div class="text-input table-search__box" data-size="md">
         <x-ui.icon name="magnifying-glass" size="sm" color="secondary" />
         <input
             id="{{ $name }}"

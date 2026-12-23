@@ -1,0 +1,98 @@
+@layer base {
+    .icon {
+        flex-shrink: 0;
+    }
+
+    .icon[data-size="xsm"] {
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+
+    .icon[data-size="sm"] {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .icon[data-size="md"] {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .icon[data-size="lg"] {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .icon[data-color="primary"] {
+        color: var(--color-icon-primary);
+    }
+
+    .icon[data-color="secondary"],
+    .icon[data-color="tertiary"] {
+        color: var(--color-icon-secondary);
+    }
+
+    .icon[data-color="disabled"] {
+        color: var(--color-icon-disabled);
+    }
+
+    .icon[data-color="accent"] {
+        color: var(--color-accent);
+    }
+
+    .icon[data-color="success"] {
+        color: var(--color-success);
+    }
+
+    .icon[data-color="error"] {
+        color: var(--color-error);
+    }
+
+    .icon[data-color="warning"] {
+        color: var(--color-warning);
+    }
+
+    .icon[data-color="inherit"] {
+        color: inherit;
+    }
+
+    .icon[data-color="blue"] {
+        color: var(--color-icon-blue);
+    }
+
+    .icon[data-color="red"] {
+        color: var(--color-icon-red);
+    }
+
+    .icon[data-color="green"] {
+        color: var(--color-icon-green);
+    }
+
+    .icon[data-color="gray"] {
+        color: var(--color-icon-gray);
+    }
+
+    .icon[data-color="cyan"] {
+        color: var(--color-icon-cyan);
+    }
+
+    .icon[data-color="teal"] {
+        color: var(--color-icon-teal);
+    }
+
+    .icon[data-color="yellow"] {
+        color: var(--color-icon-yellow);
+    }
+
+    .icon[data-color="orange"] {
+        color: var(--color-icon-orange);
+    }
+
+    .icon[data-color="pink"] {
+        color: var(--color-icon-pink);
+    }
+
+    .icon[data-color="purple"] {
+        color: var(--color-icon-purple);
+    }
+}

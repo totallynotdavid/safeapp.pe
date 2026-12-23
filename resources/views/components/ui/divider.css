@@ -1,0 +1,25 @@
+@layer base {
+    .divider {
+        display: flex;
+        width: 100%;
+        align-items: center;
+    }
+
+    .divider__line {
+        height: var(--border-width);
+        flex: 1 1 auto;
+        background-color: var(--color-border);
+    }
+
+    .divider[data-variant="strong"] .divider__line {
+        background-color: var(--color-border-emphasized);
+    }
+
+    .divider__label {
+        flex-shrink: 0;
+        padding-inline: var(--spacing-3);
+        color: var(--color-text-secondary);
+        font-size: var(--text-supporting-size);
+        line-height: var(--text-supporting-leading);
+    }
+}

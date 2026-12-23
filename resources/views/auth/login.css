@@ -1,0 +1,31 @@
+@layer base {
+    .auth-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(var(--spacing-6), env(safe-area-inset-top))
+            max(var(--spacing-6), env(safe-area-inset-right))
+            max(var(--spacing-6), env(safe-area-inset-bottom))
+            max(var(--spacing-6), env(safe-area-inset-left));
+        background-color: var(--color-background-body);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-body);
+    }
+
+    .auth-column {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .auth-intro,
+    .auth-support {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .brand-icon {
+        width: var(--spacing-6);
+        height: var(--spacing-6);
+        color: var(--color-text-primary);
+    }
+}

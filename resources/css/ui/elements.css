@@ -1,0 +1,12 @@
+@layer base {
+    :where(html) {
+        color-scheme: light dark;
+    }
+
+    :where(body) {
+        margin: 0;
+        color: var(--color-text-primary);
+        background-color: var(--color-background-body);
+        font-family: var(--font-family-body);
+    }
+}

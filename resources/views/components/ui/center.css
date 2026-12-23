@@ -1,0 +1,18 @@
+@layer base {
+    .center {
+        display: flex;
+    }
+
+    .center[data-axis="both"] {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .center[data-axis="horizontal"] {
+        justify-content: center;
+    }
+
+    .center[data-axis="vertical"] {
+        align-items: center;
+    }
+}

@@ -1,0 +1,45 @@
+@layer base {
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-1);
+    }
+
+    .field-label {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-1);
+        color: var(--color-text-secondary);
+        font-family: var(--font-family-body);
+        font-size: var(--field-label-size, var(--text-label-size));
+        font-weight: var(--font-weight-medium);
+        line-height: var(--field-label-leading, var(--text-label-leading));
+        cursor: pointer;
+    }
+
+    .field-label[data-disabled="true"] {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+    }
+
+    .field-label__requirement {
+        color: var(--color-text-secondary);
+        font-size: var(--text-supporting-size);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--text-supporting-leading);
+    }
+
+    .field-description {
+        color: var(--color-text-secondary);
+        font-family: var(--font-family-body);
+        font-size: var(--text-supporting-size);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--text-supporting-leading);
+    }
+
+    .field-input-status-wrapper {
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
+    }
+}

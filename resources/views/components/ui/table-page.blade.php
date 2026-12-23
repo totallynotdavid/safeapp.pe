@@ -4,12 +4,12 @@
     <div class="page-layout__inner">
         <header class="layout-header" data-divider="true">
             <div class="layout-header__inner">
-                <div class="stack table-page-header" data-direction="horizontal" data-gap="2" data-v-align="center">
-                    <div data-theme="stack-item" data-size="fill">
+                <div class="table-page-header">
+                    <div class="table-page-header__title">
                         <x-ui.heading level="1">{{ $title }}</x-ui.heading>
                     </div>
                     @isset($actions)
-                        <div class="stack table-page-header__actions" data-direction="horizontal" data-gap="2" data-v-align="center">
+                        <div class="table-page-header__actions">
                             {{ $actions }}
                         </div>
                     @endisset

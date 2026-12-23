@@ -1,0 +1,8 @@
+@layer base {
+    @media (max-width: 768px) {
+        /* The mobile toolbar already renders the page title. */
+        .settings-page__heading {
+                display: none;
+            }
+    }
+}

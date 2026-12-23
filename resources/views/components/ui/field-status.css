@@ -1,0 +1,29 @@
+@layer base {
+    .field-status {
+        margin-top: calc(-1 * var(--spacing-1-5));
+        padding: calc(var(--spacing-1-5) + var(--spacing-2)) var(--spacing-2)
+            var(--spacing-2);
+        border-radius: 0 0 var(--radius-element) var(--radius-element);
+        background-color: var(--color-error-muted);
+        color: var(--color-text-red);
+        font-family: var(--font-family-body);
+        font-size: var(--text-supporting-size);
+        line-height: var(--text-supporting-leading);
+    }
+
+    .field-status[data-variant="detached"] {
+        margin-top: var(--spacing-1);
+        padding: var(--spacing-2);
+        border-radius: var(--radius-element);
+    }
+
+    .field-status[data-type="warning"] {
+        background-color: var(--color-warning-muted);
+        color: var(--color-text-yellow);
+    }
+
+    .field-status[data-type="success"] {
+        background-color: var(--color-success-muted);
+        color: var(--color-text-green);
+    }
+}

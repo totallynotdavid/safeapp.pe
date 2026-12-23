@@ -1,0 +1,31 @@
+@layer base {
+    .text {
+        margin: 0;
+        font-family: var(--font-family-body);
+    }
+
+    .text[data-type="body"] {
+        font-size: var(--text-body-size);
+        font-weight: var(--text-body-weight);
+        line-height: var(--text-body-leading);
+    }
+
+    .text[data-type="supporting"] {
+        font-size: var(--text-supporting-size);
+        font-weight: var(--text-supporting-weight);
+        line-height: var(--text-supporting-leading);
+    }
+
+    .text[data-size="lg"] {
+        font-size: var(--text-large-size);
+        line-height: var(--text-large-leading);
+    }
+
+    .text[data-weight="bold"] {
+        font-weight: var(--font-weight-bold);
+    }
+
+    .text[data-color="secondary"] {
+        color: var(--color-text-secondary);
+    }
+}

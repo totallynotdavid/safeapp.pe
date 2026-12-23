@@ -14,10 +14,10 @@
         </x-slot:actions>
 
         <div class="team-table">
-        <x-ui.table label="Equipo" :truncate="true">
+        <x-ui.table label="Equipo">
             <thead><tr>
                 <th scope="col">Persona</th>
-                @can('usuarios.manage')<th scope="col">Cuenta</th><th scope="col">Rol</th><th scope="col">Estado</th>@endcan
+                @can('usuarios.manage')<th scope="col">Rol y estado</th>@endcan
                 @can('personal.gestionar')<th scope="col">Contacto</th>@endcan
                 @can('asignacion.gestionar')<th scope="col">Tienda activa</th>@endcan
                 <th scope="col" class="table__actions">Acciones</th>
@@ -25,11 +25,15 @@
             <tbody>
                 @forelse ($usuarios as $usuario)
                     <tr>
-                        <td><div class="stack" data-direction="horizontal" data-gap="3"><x-ui.avatar :name="$usuario->personal" size="xsmall" /><span class="table__primary">{{ $usuario->personal }}</span></div></td>
+                        <td>
+                            <div class="table__primary">{{ $usuario->personal }}</div>
+                            @can('usuarios.manage')<div class="table__secondary">{{ $usuario->usuario }}</div>@endcan
+                        </td>
                         @can('usuarios.manage')
-                            <td>{{ $usuario->usuario }}</td>
-                            <td class="table__secondary">{{ $usuario->rol?->nombre_rol ?? 'Sin rol' }}</td>
-                            <td><div class="stack" data-direction="horizontal" data-gap="2" data-v-align="center"><x-ui.status-dot :variant="$usuario->estado ? 'success' : 'neutral'" :label="$usuario->estado ? 'Habilitado' : 'Inhabilitado'" /><span>{{ $usuario->estado ? 'Habilitado' : 'Inhabilitado' }}</span></div></td>
+                            <td>
+                                <div>{{ $usuario->rol?->nombre_rol ?? 'Sin rol' }}</div>
+                                <div class="stack" data-direction="horizontal" data-gap="2" data-v-align="center"><x-ui.status-dot :variant="$usuario->estado ? 'success' : 'neutral'" :label="$usuario->estado ? 'Habilitado' : 'Inhabilitado'" /><span class="table__secondary">{{ $usuario->estado ? 'Habilitado' : 'Inhabilitado' }}</span></div>
+                            </td>
                         @endcan
                         @can('personal.gestionar')
                             <td><div>{{ $usuario->correo ?: 'Sin correo' }}</div><div class="table__secondary">{{ $usuario->telefono ?: 'Sin teléfono' }}</div></td>
@@ -38,7 +42,7 @@
                         <td class="table__actions"><x-ui.button href="{{ route('equipo.show', $usuario) }}" variant="secondary" size="sm">Ver persona</x-ui.button></td>
                     </tr>
                 @empty
-                    <tr><td colspan="7"><x-ui.empty-state title="No hay integrantes" compact /></td></tr>
+                    <tr><td colspan="5"><x-ui.empty-state title="No hay integrantes" compact /></td></tr>
                 @endforelse
             </tbody>
         </x-ui.table>

@@ -1,0 +1,22 @@
+@layer base {
+    .grid {
+        display: grid;
+        grid-template-columns: var(--grid-template-columns, 1fr);
+    }
+
+    .grid[data-gap="3"] {
+        gap: var(--spacing-3);
+    }
+
+    .grid[data-gap="4"] {
+        gap: var(--spacing-4);
+    }
+
+    .grid[data-gap="10"] {
+        gap: var(--spacing-10);
+    }
+
+    .grid[data-align="center"] {
+        align-items: center;
+    }
+}

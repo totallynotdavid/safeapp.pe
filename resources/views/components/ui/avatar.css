@@ -1,0 +1,40 @@
+@layer base {
+    .avatar {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .avatar__content {
+        display: flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: var(--radius-full);
+        user-select: none;
+    }
+
+    .avatar[data-size="xsmall"] .avatar__content {
+        width: 24px;
+        height: 24px;
+    }
+
+    .avatar__fallback {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-neutral);
+        color: var(--color-text-secondary);
+        font-size: 14.4px;
+        font-weight: var(--font-weight-medium);
+        text-transform: uppercase;
+    }
+
+    .avatar[data-size="xsmall"] .avatar__fallback {
+        font-size: 9.6px;
+    }
+}

@@ -1,0 +1,45 @@
+@layer base {
+    .link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-0-5);
+        color: var(--color-text-accent);
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            text-decoration var(--duration-fast) var(--ease-standard);
+    }
+
+    .link[data-color="secondary"] {
+        color: var(--color-text-secondary);
+    }
+
+    .link[data-color="primary"] {
+        color: var(--color-text-primary);
+    }
+
+    .link[data-standalone="true"] {
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-leading);
+    }
+
+    button.link {
+        border: 0;
+        background: transparent;
+        padding: 0;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+    }
+
+    .link:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+}

@@ -1,0 +1,9 @@
+@layer base {
+    .settings-info-card__icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: var(--radius-container);
+        background-color: var(--color-background-surface);
+    }
+}

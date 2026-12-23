@@ -53,6 +53,16 @@ into this schema. Each `Traslado` class handles one module, because the steps
 are not one to one. The legacy `datos` table becomes two tables, for example.
 The [cutover runbook](cutover.md) describes how to run it.
 
+## Styles
+
+A component, layout or partial keeps its CSS in a file beside its Blade file,
+under the same name. [`resources/css/app.css`](../resources/css/app.css) imports
+them. Components come first, so a layout or page rule of equal weight wins.
+`resources/css/ui/` holds only the reset, tokens, element defaults and utilities.
+
+Another component changes one only from outside, with a `class` for layout or a
+custom property the component reads, such as `--item-padding-block`.
+
 ## Detail by concern
 
 - [Glossary](glossary.md): the Spanish business terms used across the code and

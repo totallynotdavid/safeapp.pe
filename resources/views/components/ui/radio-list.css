@@ -1,0 +1,180 @@
+@layer base {
+    .radio-list {
+        display: flex;
+        gap: var(--spacing-2);
+    }
+
+    .radio-list[data-orientation="vertical"] {
+        flex-direction: column;
+    }
+
+    .radio-list[data-orientation="horizontal"] {
+        flex-direction: row;
+        gap: var(--spacing-5);
+    }
+
+    .radio-list-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+    }
+
+    .radio-list-item__item {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        align-items: center;
+        gap: var(--spacing-2);
+    }
+
+    .radio-list-item__media {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+    }
+
+    .radio-list-item__content {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .radio-list-item__label {
+        color: var(--color-text-primary);
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-leading);
+        cursor: pointer;
+    }
+
+    .radio-list-item__control-wrapper {
+        position: relative;
+        display: flex;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        isolation: isolate;
+    }
+
+    .radio-list[data-size="sm"] .radio-list-item__control-wrapper {
+        width: 20px;
+        height: 20px;
+    }
+
+    .radio-list-item__control {
+        position: absolute;
+        z-index: 1;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .radio-list[data-size="sm"] .radio-list-item__control {
+        width: 20px;
+        height: 20px;
+    }
+
+    .radio {
+        display: flex;
+        box-sizing: border-box;
+        width: 22px;
+        height: 22px;
+        align-items: center;
+        justify-content: center;
+        border: var(--border-width) solid var(--color-border-emphasized);
+        border-radius: 50%;
+        background-color: var(--color-background-surface);
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .radio-list[data-size="sm"] .radio {
+        width: 18px;
+        height: 18px;
+    }
+
+    .radio-list-item:hover .radio {
+        border-color: color-mix(
+            in srgb,
+            var(--color-border-emphasized),
+            var(--color-tint-hover) 20%
+        );
+        background-color: color-mix(
+            in srgb,
+            var(--color-background-surface),
+            var(--color-tint-hover) 5%
+        );
+    }
+
+    .radio-list-item__control:focus-visible + .radio {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .radio-list-item__control:checked + .radio {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
+    }
+
+    .radio-list-item__control:disabled {
+        cursor: not-allowed;
+    }
+
+    .radio-list-item__control:disabled + .radio {
+        border-color: var(--color-border);
+        opacity: 0.5;
+    }
+
+    .radio-list-item__control:disabled:not(:checked) + .radio {
+        background-color: var(--color-background-muted);
+    }
+
+    .radio-list-item:has(.radio-list-item__control:disabled)
+        .radio-list-item__label {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+    }
+
+    .radio-list-item:hover
+        .radio-list-item__control:checked
+        + .radio {
+        border-color: color-mix(
+            in srgb,
+            var(--color-accent),
+            var(--color-tint-hover) 15%
+        );
+        background-color: color-mix(
+            in srgb,
+            var(--color-accent),
+            var(--color-tint-hover) 15%
+        );
+    }
+
+    .radio-dot {
+        display: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--color-on-accent);
+    }
+
+    .radio-list[data-size="sm"] .radio-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .radio-list-item__control:checked + .radio .radio-dot {
+        display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .radio {
+                transition-duration: 0s;
+            }
+    }
+}

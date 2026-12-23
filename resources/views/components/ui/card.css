@@ -1,0 +1,116 @@
+@layer base {
+    .card {
+        --card-padding: var(--spacing-3);
+        --container-padding-inline-start: var(--card-padding);
+        --container-padding-inline-end: var(--card-padding);
+        --container-padding-block-start: var(--card-padding);
+        --container-padding-block-end: var(--card-padding);
+
+        box-sizing: border-box;
+        overflow: clip;
+        border-radius: var(--radius-container);
+        background-color: var(--color-background-card);
+        padding: var(--card-padding);
+    }
+
+    .card[data-variant="default"] {
+        border: var(--border-width) solid var(--color-border-emphasized);
+        padding: calc(var(--card-padding) - var(--border-width));
+    }
+
+    .card[data-padding="0"] {
+        --card-padding: var(--spacing-0);
+    }
+
+    .card[data-padding="0.5"] {
+        --card-padding: var(--spacing-0-5);
+    }
+
+    .card[data-padding="1"] {
+        --card-padding: var(--spacing-1);
+    }
+
+    .card[data-padding="1.5"] {
+        --card-padding: var(--spacing-1-5);
+    }
+
+    .card[data-padding="2"] {
+        --card-padding: var(--spacing-2);
+    }
+
+    .card[data-padding="3"] {
+        --card-padding: var(--spacing-3);
+    }
+
+    .card[data-padding="4"] {
+        --card-padding: var(--spacing-4);
+    }
+
+    .card[data-padding="5"] {
+        --card-padding: var(--spacing-5);
+    }
+
+    .card[data-padding="6"] {
+        --card-padding: var(--spacing-6);
+    }
+
+    .card[data-padding="8"] {
+        --card-padding: var(--spacing-8);
+    }
+
+    .card[data-padding="10"] {
+        --card-padding: var(--spacing-10);
+    }
+
+    .card[data-variant="transparent"] {
+        background-color: transparent;
+    }
+
+    .card[data-variant="muted"] {
+        background-color: var(--color-background-muted);
+    }
+
+    .card[data-variant="blue"] {
+        background-color: var(--color-background-blue);
+    }
+
+    .card[data-variant="cyan"] {
+        background-color: var(--color-background-cyan);
+    }
+
+    .card[data-variant="gray"] {
+        background-color: var(--color-background-gray);
+    }
+
+    .card[data-variant="green"] {
+        background-color: var(--color-background-green);
+    }
+
+    .card[data-variant="orange"] {
+        background-color: var(--color-background-orange);
+    }
+
+    .card[data-variant="pink"] {
+        background-color: var(--color-background-pink);
+    }
+
+    .card[data-variant="purple"] {
+        background-color: var(--color-background-purple);
+    }
+
+    .card[data-variant="red"] {
+        background-color: var(--color-background-red);
+    }
+
+    .card[data-variant="teal"] {
+        background-color: var(--color-background-teal);
+    }
+
+    .card[data-variant="yellow"] {
+        background-color: var(--color-background-yellow);
+    }
+
+    .card[data-width="full"] {
+        width: 100%;
+    }
+}

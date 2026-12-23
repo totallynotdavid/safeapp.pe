@@ -1,0 +1,15 @@
+@layer base {
+    .team-mobile-list {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .team-table {
+                display: none;
+            }
+
+        .team-mobile-list {
+                display: flex;
+            }
+    }
+}

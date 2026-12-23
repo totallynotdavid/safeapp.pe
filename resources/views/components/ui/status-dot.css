@@ -1,0 +1,26 @@
+@layer base {
+    .statusdot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: var(--color-icon-secondary);
+    }
+
+    .statusdot[data-variant="success"] {
+        background-color: light-dark(#198100, #64af4c);
+    }
+
+    .statusdot[data-variant="warning"] {
+        background-color: #ffce2f;
+    }
+
+    .statusdot[data-variant="error"] {
+        background-color: light-dark(#e33f4a, #ff705d);
+    }
+
+    .statusdot[data-variant="accent"] {
+        background-color: light-dark(#0074e2, #6d9cfe);
+    }
+}

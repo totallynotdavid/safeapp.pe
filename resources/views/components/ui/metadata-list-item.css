@@ -1,0 +1,30 @@
+@layer base {
+    .metadata-list-item {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: var(--spacing-0-5);
+    }
+
+    .metadata-list-item__label,
+    .metadata-list-item__value {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-family-body);
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-leading);
+        word-break: break-word;
+    }
+
+    .metadata-list-item__label {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        color: var(--color-text-secondary);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .metadata-list-item__value {
+        color: var(--color-text-primary);
+    }
+}

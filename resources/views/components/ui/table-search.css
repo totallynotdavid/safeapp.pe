@@ -1,0 +1,18 @@
+@layer base {
+    .table-search {
+        display: block;
+        width: 100%;
+    }
+
+    .table-search__box {
+        width: 100%;
+    }
+
+    .table-search__result-count {
+        flex: 0 0 auto;
+        color: var(--color-text-secondary);
+        font-size: var(--text-supporting-size);
+        line-height: var(--text-supporting-leading);
+        white-space: nowrap;
+    }
+}

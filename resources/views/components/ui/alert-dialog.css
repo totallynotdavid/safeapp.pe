@@ -1,0 +1,15 @@
+@layer base {
+    .alert-dialog__content {
+        display: flex;
+        box-sizing: border-box;
+        height: auto;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        padding: var(--spacing-4);
+        overflow: auto;
+        --container-padding-inline-start: var(--spacing-4);
+        --container-padding-inline-end: var(--spacing-4);
+        --container-padding-block-start: var(--spacing-4);
+        --container-padding-block-end: var(--spacing-4);
+    }
+}

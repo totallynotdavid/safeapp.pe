@@ -23,7 +23,7 @@
 >
     <div class="dialog__inner">
         <div class="layout" data-height="auto">
-            <div class="layout-content" data-padding="4">
+            <div class="alert-dialog__content">
                 <x-ui.heading level="2" :id="$titleId">
                     {{ $title }}
                 </x-ui.heading>

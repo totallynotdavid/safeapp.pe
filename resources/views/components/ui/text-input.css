@@ -1,0 +1,127 @@
+@layer base {
+    .text-input {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        box-sizing: border-box;
+        align-items: center;
+        gap: var(--spacing-2);
+        height: var(--size-element-md);
+        padding-block: var(--spacing-1);
+        padding-inline: var(--spacing-2);
+        border: var(--border-width) solid var(--color-border-emphasized);
+        border-radius: var(--radius-element);
+        outline: none;
+        background-color: var(--color-background-surface);
+        transition:
+            border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    .text-input[data-size="lg"] {
+        height: var(--size-element-lg);
+    }
+
+    .text-input[data-size="sm"] {
+        height: var(--size-element-sm);
+    }
+
+    .text-input[data-disabled="true"] {
+        border-color: var(--color-border-emphasized);
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .text-input:focus-within {
+        border-color: var(--color-accent);
+        box-shadow: inset 0 0 0 2px var(--color-accent-muted);
+    }
+
+    .text-input[data-status="error"],
+    .text-input[data-status="error"]:focus-within {
+        border-color: var(--color-error);
+    }
+
+    .text-input[data-status="warning"] {
+        border-color: var(--color-warning);
+    }
+
+    .text-input[data-status="success"] {
+        border-color: var(--color-success);
+    }
+
+    @media (hover: hover) {
+        .text-input:hover:not(:focus-within) {
+                box-shadow: inset 0 0 0 2px
+                    color-mix(
+                        in srgb,
+                        var(--color-border-emphasized) 30%,
+                        transparent
+                    );
+            }
+
+        .text-input[data-status="warning"]:hover:not(:focus-within) {
+                box-shadow: var(--shadow-inset-warning);
+            }
+
+        .text-input[data-status="error"]:hover:not(:focus-within) {
+                box-shadow: var(--shadow-inset-error);
+            }
+
+        .text-input[data-status="success"]:hover:not(:focus-within) {
+                box-shadow: var(--shadow-inset-success);
+            }
+    }
+
+    .text-input__control {
+        display: block;
+        min-width: 0;
+        flex: 1;
+        padding: 0;
+        border: 0;
+        outline: none;
+        background-color: transparent;
+        color: var(--color-text-primary);
+        font-family: var(--font-family-body);
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-leading);
+    }
+
+    .text-input__control::placeholder {
+        color: var(--color-text-secondary);
+    }
+
+    .text-input__control:disabled {
+        cursor: not-allowed;
+    }
+
+    .text-input__status-icon {
+        width: var(--spacing-5);
+        height: var(--spacing-5);
+        flex-shrink: 0;
+    }
+
+    .text-input__status-icon[data-type="error"] {
+        color: var(--color-error);
+    }
+
+    .text-input__status-icon[data-type="warning"] {
+        color: var(--color-warning);
+    }
+
+    .text-input__status-icon[data-type="success"] {
+        color: var(--color-success);
+    }
+
+    @media (pointer: coarse) {
+        .text-input__control {
+                font-size: max(1rem, var(--text-body-size));
+            }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .text-input {
+                transition-duration: 0s;
+            }
+    }
+}

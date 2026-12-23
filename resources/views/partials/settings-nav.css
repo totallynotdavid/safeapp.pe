@@ -1,0 +1,32 @@
+@layer base {
+    .settings-nav {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        padding-block: var(--spacing-4);
+        padding-inline: var(--spacing-3);
+    }
+
+    .settings-nav__heading {
+        margin-inline: var(--spacing-4);
+    }
+
+    .settings-nav__mobile-chevron {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .settings-nav__mobile-chevron {
+                display: flex;
+            }
+
+        /* On a phone the settings landing page is this nav. */
+        .settings-layout__mobile-nav .settings-nav {
+                min-height: 100dvh;
+            }
+
+        .settings-layout__mobile-nav .settings-nav__heading {
+                margin-block-end: var(--spacing-2);
+            }
+    }
+}

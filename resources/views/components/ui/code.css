@@ -1,0 +1,14 @@
+@layer base {
+    .code {
+        padding-block: var(--spacing-0);
+        padding-inline: var(--spacing-1);
+        border-radius: var(--radius-inner);
+        background-color: var(--color-background-muted);
+        color: var(--color-text-primary);
+        font-family: var(--font-family-code);
+        font-size: var(--text-code-size);
+        line-height: inherit;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+}
