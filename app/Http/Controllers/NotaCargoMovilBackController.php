@@ -10,6 +10,7 @@ use App\Models\Cartera;
 use App\Models\NcMovil;
 use App\Models\Tienda;
 use App\Models\Usuario;
+use App\Support\ListaPorEstado;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -25,7 +26,7 @@ class NotaCargoMovilBackController extends Controller
         $filtro = FiltroPeriodo::desde($request, NcMovil::ESTADOS);
 
         return view('notas-cargo.movil.back.index', [
-            'cargos' => $this->enSeguimiento($filtro)->orderByDesc('fecha_ingreso')->get(),
+            'lista' => ListaPorEstado::de($this->enSeguimiento($filtro), NcMovil::ESTADOS, 'fecha_ingreso'),
             'estados' => NcMovil::ESTADOS,
             'filtro' => $filtro,
         ]);

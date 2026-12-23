@@ -12,6 +12,7 @@ use App\Models\Dato;
 use App\Models\Respuesta;
 use App\Models\Usuario;
 use App\Navigation\RutaDeGestion;
+use App\Support\Paginas;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,8 +22,6 @@ use Illuminate\Support\Facades\Gate;
 
 class GestionController extends Controller
 {
-    private const POR_PAGINA = 50;
-
     public function index(Request $request, #[CurrentUser] Usuario $agente, string $tipo): View
     {
         $busqueda = $request->string('buscar')->trim()->limit(100)->toString();
@@ -39,7 +38,7 @@ class GestionController extends Controller
             })
             ->orderBy('cliente.razon_social')
             ->select('datos.*')
-            ->paginate(self::POR_PAGINA)
+            ->paginate(Paginas::POR_PAGINA)
             ->withQueryString();
 
         return view('gestion.index', [

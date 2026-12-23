@@ -5,26 +5,20 @@ namespace App\Http\Controllers;
 use App\Http\Requests\NotaCargoMovil\UpdateValidacionMovilRequest;
 use App\Models\NcMovil;
 use App\Models\Usuario;
+use App\Support\Paginas;
 use Illuminate\Container\Attributes\CurrentUser;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 
 // Nota de cargo móvil, VALIDACIÓN: a validador passes or rejects the cases
 // ejecutivos have filed, and may correct the line count and the monthly charge
 // the decision turns on. Nothing else on the case is theirs to change.
 class NotaCargoMovilValidacionController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $ano = (int) $request->integer('ano', now()->year);
-
-        return view('notas-cargo.movil.validacion.index', [
-            'cargos' => $this->pendientes($ano),
-            'ano' => $ano,
-            'anos' => range(now()->year, now()->year - 5),
-        ]);
+        return view('notas-cargo.movil.validacion.index', ['cargos' => $this->pendientes()]);
     }
 
     public function edit(NcMovil $ncMovil): View
@@ -65,19 +59,19 @@ class NotaCargoMovilValidacionController extends Controller
     }
 
     /**
-     * Every case still awaiting a decision, filed in the given year. There is no
-     * estado filter: an undecided case has not reached the back office, so its
-     * estado is still the PENDIENTE it was registered with.
+     * Every case still awaiting a decision, however old. There is no estado
+     * filter: an undecided case has not reached the back office, so its estado
+     * is still the PENDIENTE it was registered with.
      *
-     * @return Collection<int, NcMovil>
+     * @return LengthAwarePaginator<int, NcMovil>
      */
-    private function pendientes(int $ano): Collection
+    private function pendientes(): LengthAwarePaginator
     {
         return NcMovil::query()
             ->with('cliente', 'ejecutivo')
             ->where('validacion', NcMovil::VALIDACION_PENDIENTE)
-            ->whereYear('fecha_ingreso', $ano)
             ->orderByDesc('fecha_ingreso')
-            ->get();
+            ->orderByDesc('id_cargo')
+            ->paginate(Paginas::POR_PAGINA);
     }
 }

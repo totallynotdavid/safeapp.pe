@@ -12,6 +12,7 @@ use App\Models\NcFija;
 use App\Models\Producto;
 use App\Models\Tienda;
 use App\Models\Usuario;
+use App\Support\ListaPorEstado;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -26,10 +27,7 @@ class NotaCargoFijaController extends Controller
         $filtro = FiltroPeriodo::desde($request, NcFija::ESTADOS);
 
         return view('notas-cargo.fija.index', [
-            'cargos' => $this
-                ->mias($agente->id_usuario, $filtro)
-                ->orderByDesc('fecha_ingreso')
-                ->get(),
+            'lista' => ListaPorEstado::de($this->mias($agente->id_usuario, $filtro), NcFija::ESTADOS, 'fecha_ingreso'),
             'estados' => NcFija::ESTADOS,
             'filtro' => $filtro,
         ]);

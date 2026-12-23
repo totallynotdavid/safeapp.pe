@@ -5,7 +5,7 @@
 
 @section('content')
     @php
-        $grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => $quiebres->where('estado', $estado)])->filter->isNotEmpty();
+        $grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => collect($lista?->pagina->items())->where('estado', $estado)])->filter->isNotEmpty();
     @endphp
 
     <div class="page-layout layout" data-height="fill">
@@ -53,7 +53,7 @@
                                         </td></tr></tbody>
                                     @else
                                         @foreach ($grupos as $estado => $grupo)
-                                            <x-ui.grouped-table-section id="quiebres-validacion-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$grupo->count()" :columns="6">
+                                            <x-ui.grouped-table-section id="quiebres-validacion-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$lista->totales[$estado]" :columns="6">
                                             @foreach ($grupo as $quiebre)
                                             <tr>
                                                 <td class="table__secondary">{{ $quiebre->fecha_registro?->format('d/m/Y') }}</td>
@@ -70,6 +70,8 @@
                                         @endforeach
                                     @endif
                                 </x-ui.table>
+
+                                <x-ui.pagination :paginator="$lista->pagina" label="Páginas de quiebres por validar" />
                             </div>
                         @endif
                     </div>

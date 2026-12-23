@@ -5,25 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\NotaCargoFija\UpdateValidacionFijaRequest;
 use App\Models\NcFija;
 use App\Models\Usuario;
+use App\Support\Paginas;
 use Illuminate\Container\Attributes\CurrentUser;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 
 // Nota de cargo fija, VALIDACIÓN: a validador passes or rejects the cases
 // ejecutivos have filed. Nothing else on the case is theirs to change.
 class NotaCargoFijaValidacionController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $ano = (int) $request->integer('ano', now()->year);
-
-        return view('notas-cargo.fija.validacion.index', [
-            'cargos' => $this->pendientes($ano),
-            'ano' => $ano,
-            'anos' => range(now()->year, now()->year - 5),
-        ]);
+        return view('notas-cargo.fija.validacion.index', ['cargos' => $this->pendientes()]);
     }
 
     public function edit(NcFija $ncFija): View
@@ -60,19 +54,19 @@ class NotaCargoFijaValidacionController extends Controller
     }
 
     /**
-     * Every case still awaiting a decision, filed in the given year. There is no
-     * estado filter: an undecided case has not reached the back office, so its
-     * estado is still the XINGRESAR it was registered with.
+     * Every case still awaiting a decision, however old. There is no estado
+     * filter: an undecided case has not reached the back office, so its estado
+     * is still the XINGRESAR it was registered with.
      *
-     * @return Collection<int, NcFija>
+     * @return LengthAwarePaginator<int, NcFija>
      */
-    private function pendientes(int $ano): Collection
+    private function pendientes(): LengthAwarePaginator
     {
         return NcFija::query()
             ->with('cliente', 'ejecutivo')
             ->where('validacion', NcFija::VALIDACION_PENDIENTE)
-            ->whereYear('fecha_ingreso', $ano)
             ->orderByDesc('fecha_ingreso')
-            ->get();
+            ->orderByDesc('id_cargo')
+            ->paginate(Paginas::POR_PAGINA);
     }
 }

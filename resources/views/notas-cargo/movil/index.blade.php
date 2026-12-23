@@ -5,7 +5,7 @@
 
 @section('content')
     @php
-        $grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => $cargos->where('estado', $estado)])->filter->isNotEmpty();
+        $grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => collect($lista->pagina->items())->where('estado', $estado)])->filter->isNotEmpty();
     @endphp
     <x-ui.table-page title="Mis notas de cargo móvil">
         <x-slot:actions>
@@ -59,7 +59,7 @@
                 </tr></tbody>
             @else
                 @foreach ($grupos as $estado => $grupo)
-                    <x-ui.grouped-table-section id="nc-movil-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$grupo->count()" :columns="8">
+                    <x-ui.grouped-table-section id="nc-movil-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$lista->totales[$estado]" :columns="8">
                     @foreach ($grupo as $cargo)
                     <tr>
                         <td class="table__secondary">{{ $cargo->fecha_ingreso?->format('d/m/Y') }}</td>
@@ -80,5 +80,7 @@
                 @endforeach
             @endif
         </x-ui.table>
+
+        <x-ui.pagination :paginator="$lista->pagina" label="Páginas de mis notas móviles" />
     </x-ui.table-page>
 @endsection

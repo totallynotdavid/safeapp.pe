@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\Transicionable;
 use Database\Factories\QuiebreFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -131,6 +132,26 @@ class Quiebre extends Model
             'fecha_ticket_atencion' => 'date',
             'fecha_validacion' => 'date',
         ];
+    }
+
+    /**
+     * The year filter for a queue. An open quiebre stays listed in every later
+     * year until it is closed. A closed one belongs to the year it was filed.
+     *
+     * @return Builder<static>
+     */
+    public static function delPeriodo(int $ano): Builder
+    {
+        return self::query()
+            ->where(static function (Builder $periodo) use ($ano): void {
+                $periodo
+                    ->whereYear('fecha_registro', $ano)
+                    ->orWhere(static function (Builder $abiertos) use ($ano): void {
+                        $abiertos
+                            ->whereIn('estado', self::ESTADOS_EDITABLES)
+                            ->whereYear('fecha_registro', '<', $ano);
+                    });
+            });
     }
 
     public function esEditable(): bool

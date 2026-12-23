@@ -4,23 +4,12 @@
 @section('page', true)
 
 @section('content')
-    @php($yearOptions = collect($anos)->map(fn ($option) => ['value' => $option, 'label' => (string) $option])->all())
-
     <x-ui.table-page title="Notas de cargo fija por validar">
         <x-ui.text type="supporting" color="secondary">Revise las solicitudes de instalación que aún esperan una decisión del equipo validador.</x-ui.text>
 
         @if (session('status'))
             <x-ui.banner status="success" title="Validación registrada" :description="session('status')" />
         @endif
-
-        <x-ui.card padding="4">
-            <form method="GET" action="{{ route('notas-cargo.fija.validacion.index') }}">
-                <x-ui.stack direction="horizontal" gap="3" v-align="end" wrap="wrap">
-                    <x-ui.selector id="nc-fija-validacion-ano" name="ano" label="Año" :options="$yearOptions" :value="$ano" />
-                    <x-ui.button type="submit" variant="secondary">Aplicar filtro</x-ui.button>
-                </x-ui.stack>
-            </form>
-        </x-ui.card>
 
         <x-ui.table label="Notas de cargo fija por validar" :truncate="true">
             <colgroup>
@@ -43,9 +32,11 @@
                         <td class="table__actions"><x-ui.button :href="route('notas-cargo.fija.validacion.edit', $cargo)" variant="secondary" size="sm">Revisar</x-ui.button></td>
                     </tr>
                 @empty
-                    <tr><td colspan="7"><x-ui.empty-state title="No hay notas por validar" description="No encontramos solicitudes pendientes para el año seleccionado." compact /></td></tr>
+                    <tr><td colspan="7"><x-ui.empty-state title="No hay notas por validar" description="No quedan solicitudes pendientes de decisión." compact /></td></tr>
                 @endforelse
             </tbody>
         </x-ui.table>
+
+        <x-ui.pagination :paginator="$cargos" label="Páginas de notas fijas por validar" />
     </x-ui.table-page>
 @endsection

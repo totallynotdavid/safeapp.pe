@@ -6,6 +6,7 @@ use App\Exports\ReporteContacto;
 use App\Http\RangoFechas;
 use App\Models\Llamada;
 use App\Models\Usuario;
+use App\Support\Paginas;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,8 +15,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class HistoricoController extends Controller
 {
-    private const POR_PAGINA = 50;
-
     public function index(Request $request, #[CurrentUser] Usuario $agente): View
     {
         $rango = RangoFechas::desde($request);
@@ -25,7 +24,7 @@ class HistoricoController extends Controller
             'contactos' => $this
                 ->mios($agente->id_usuario, $rango, $busqueda)
                 ->orderByDesc('fecha')
-                ->paginate(self::POR_PAGINA)
+                ->paginate(Paginas::POR_PAGINA)
                 ->withQueryString(),
             'rango' => $rango,
             'busqueda' => $busqueda,

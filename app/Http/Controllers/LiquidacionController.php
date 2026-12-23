@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Liquidacion\UpdateLiquidacionRequest;
 use App\Models\NcMovil;
+use App\Support\ListaPorEstado;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 
 class LiquidacionController extends Controller
 {
@@ -18,7 +19,11 @@ class LiquidacionController extends Controller
         $estado = in_array($estado, NcMovil::ESTADOS_LIQUIDABLES, true) ? $estado : null;
 
         return view('liquidaciones.index', [
-            'cargos' => $this->porLiquidar($ano, $estado),
+            'lista' => ListaPorEstado::de(
+                $this->porLiquidar($ano, $estado),
+                NcMovil::ESTADOS_LIQUIDABLES,
+                'fecha_actualizacion',
+            ),
             'estados' => NcMovil::ESTADOS_LIQUIDABLES,
             'estado' => $estado,
             'ano' => $ano,
@@ -62,9 +67,9 @@ class LiquidacionController extends Controller
      * validation is not enough: a PROCEDE case can later become CAIDA, so its
      * estado must still be settleable.
      *
-     * @return Collection<int, NcMovil>
+     * @return Builder<NcMovil>
      */
-    private function porLiquidar(int $ano, ?string $estado): Collection
+    private function porLiquidar(int $ano, ?string $estado): Builder
     {
         return NcMovil::query()
             ->with('cliente', 'ejecutivo')
@@ -74,8 +79,6 @@ class LiquidacionController extends Controller
             ->when(
                 $estado !== null,
                 static fn ($query) => $query->where('estado', $estado),
-            )
-            ->orderByDesc('fecha_actualizacion')
-            ->get();
+            );
     }
 }

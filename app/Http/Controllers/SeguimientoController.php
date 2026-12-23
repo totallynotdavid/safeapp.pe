@@ -7,6 +7,7 @@ use App\Http\RangoFechas;
 use App\Models\Llamada;
 use App\Models\Supervisor;
 use App\Models\Usuario;
+use App\Support\Paginas;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -16,8 +17,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SeguimientoController extends Controller
 {
-    private const POR_PAGINA = 50;
-
     public function index(Request $request): View
     {
         $rango = RangoFechas::desde($request);
@@ -26,14 +25,14 @@ class SeguimientoController extends Controller
 
         return view('seguimiento.index', [
             'contactos' => $supervisor === null
-                ? new LengthAwarePaginator([], 0, self::POR_PAGINA, 1, [
+                ? new LengthAwarePaginator([], 0, Paginas::POR_PAGINA, 1, [
                     'path' => $request->url(),
                     'query' => $request->query(),
                 ])
                 : $this
                     ->delEquipo($supervisor, $rango, $busqueda)
                     ->orderByDesc('fecha')
-                    ->paginate(self::POR_PAGINA)
+                    ->paginate(Paginas::POR_PAGINA)
                     ->withQueryString(),
             'supervisores' => Supervisor::query()->orderBy('nombre')->get(),
             'supervisor' => $supervisor,

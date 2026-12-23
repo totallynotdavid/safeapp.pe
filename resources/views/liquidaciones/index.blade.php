@@ -4,7 +4,7 @@
 @section('page', 'true')
 
 @section('content')
-    @php($grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => $cargos->where('estado', $estado)])->filter->isNotEmpty())
+    @php($grupos = collect($estados)->mapWithKeys(fn ($estado) => [$estado => collect($lista->pagina->items())->where('estado', $estado)])->filter->isNotEmpty())
 
     <x-ui.table-page title="Notas de cargo por liquidar">
         <x-ui.text type="supporting" color="secondary">Revise y complete la liquidación de las notas de cargo pendientes.</x-ui.text>
@@ -32,7 +32,7 @@
                                     </td></tr></tbody>
                                 @else
                                     @foreach ($grupos as $estado => $grupo)
-                                        <x-ui.grouped-table-section id="liquidaciones-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$grupo->count()" :columns="7">
+                                        <x-ui.grouped-table-section id="liquidaciones-{{ $estado }}" :label="\App\Support\EtiquetasDeDominio::texto($estado, 'estado')" :count="$lista->totales[$estado]" :columns="7">
                                         @foreach ($grupo as $cargo)
                                         <tr>
                                             <td class="table__secondary">{{ $cargo->fecha_actualizacion?->format('d/m/Y') }}</td>
@@ -50,5 +50,7 @@
                                     @endforeach
                                 @endif
         </x-ui.table>
+
+        <x-ui.pagination :paginator="$lista->pagina" label="Páginas de notas por liquidar" />
     </x-ui.table-page>
 @endsection

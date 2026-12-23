@@ -5,11 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Quiebre\UpdateQuiebreValidacionRequest;
 use App\Models\Quiebre;
 use App\Models\Usuario;
+use App\Support\ListaPorEstado;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 
 // Averías → Seguimiento: a validator reviews quiebres registered against their
@@ -25,9 +26,9 @@ class QuiebreValidacionController extends Controller
         $estado = in_array($estado, Quiebre::ESTADOS, true) ? $estado : null;
 
         return view('quiebres.validacion.index', [
-            'quiebres' => $tienda === null
-                ? new Collection
-                : $this->pendientes($tienda, $ano, $estado),
+            'lista' => $tienda === null
+                ? null
+                : ListaPorEstado::de($this->pendientes($tienda, $ano, $estado), Quiebre::ESTADOS, 'fecha_registro'),
             'sinAsignacion' => $tienda === null,
             'estados' => Quiebre::ESTADOS,
             'estado' => $estado,
@@ -68,24 +69,20 @@ class QuiebreValidacionController extends Controller
     }
 
     /**
-     * Open quiebres in a tienda for a year. A specific estado narrows the queue;
-     * without one, every open state shows. The window is fecha_registro, the
-     * date the list displays.
+     * A tienda's quiebres for a period. A specific estado narrows the queue;
+     * without one, every known state shows.
      *
-     * @return Collection<int, Quiebre>
+     * @return Builder<Quiebre>
      */
-    private function pendientes(int $tienda, int $ano, ?string $estado): Collection
+    private function pendientes(int $tienda, int $ano, ?string $estado): Builder
     {
-        return Quiebre::query()
+        return Quiebre::delPeriodo($ano)
             ->with('cliente')
             ->where('zonal_telefonica', $tienda)
-            ->whereYear('fecha_registro', $ano)
             ->when(
                 $estado !== null,
                 static fn ($query) => $query->where('estado', $estado),
                 static fn ($query) => $query->whereIn('estado', Quiebre::ESTADOS),
-            )
-            ->orderByDesc('fecha_registro')
-            ->get();
+            );
     }
 }

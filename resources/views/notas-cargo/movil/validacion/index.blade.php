@@ -4,13 +4,6 @@
 @section('page', true)
 
 @section('content')
-    @php
-        $yearOptions = collect($anos)->map(fn ($option) => [
-            'value' => $option,
-            'label' => (string) $option,
-        ])->all();
-    @endphp
-
     <x-ui.table-page title="Notas de cargo móvil por validar">
         <x-ui.text type="supporting" color="secondary">
             Revise las oportunidades que aún esperan una decisión del equipo validador.
@@ -19,18 +12,6 @@
         @if (session('status'))
             <x-ui.banner status="success" title="Validación registrada" :description="session('status')" />
         @endif
-
-        <x-ui.card padding="4">
-            {{-- An undecided case has not reached back office, so estado remains
-                 PENDIENTE and a status filter would contain only one value. --}}
-            <form method="GET" action="{{ route('notas-cargo.movil.validacion.index') }}">
-                <x-ui.stack direction="horizontal" gap="3" v-align="end" wrap="wrap">
-                    <x-ui.selector id="nc-movil-validacion-ano" name="ano" label="Año"
-                        :options="$yearOptions" :value="$ano" />
-                    <x-ui.button type="submit" variant="secondary">Aplicar filtro</x-ui.button>
-                </x-ui.stack>
-            </form>
-        </x-ui.card>
 
         <x-ui.table label="Notas de cargo móvil por validar" :truncate="true">
             <colgroup>
@@ -75,11 +56,13 @@
                     <tr>
                         <td colspan="8">
                             <x-ui.empty-state title="No hay notas por validar"
-                                description="No encontramos oportunidades pendientes para el año seleccionado." compact />
+                                description="No quedan oportunidades pendientes de decisión." compact />
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </x-ui.table>
+
+        <x-ui.pagination :paginator="$cargos" label="Páginas de notas móviles por validar" />
     </x-ui.table-page>
 @endsection

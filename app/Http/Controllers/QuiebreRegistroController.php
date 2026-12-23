@@ -8,11 +8,12 @@ use App\Models\Cliente;
 use App\Models\Quiebre;
 use App\Models\Tienda;
 use App\Models\Usuario;
+use App\Support\ListaPorEstado;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 
 class QuiebreRegistroController extends Controller
@@ -24,7 +25,11 @@ class QuiebreRegistroController extends Controller
         $estado = in_array($estado, Quiebre::ESTADOS, true) ? $estado : null;
 
         return view('quiebres.registro.index', [
-            'quiebres' => $this->misQuiebres($agente->id_usuario, $ano, $estado),
+            'lista' => ListaPorEstado::de(
+                $this->misQuiebres($agente->id_usuario, $ano, $estado),
+                Quiebre::ESTADOS,
+                'fecha_registro',
+            ),
             'estados' => Quiebre::ESTADOS,
             'estado' => $estado,
             'ano' => $ano,
@@ -104,22 +109,19 @@ class QuiebreRegistroController extends Controller
     }
 
     /**
-     * @return Collection<int, Quiebre>
+     * @return Builder<Quiebre>
      */
     private function misQuiebres(
         int $idUsuario,
         int $ano,
         ?string $estado,
-    ): Collection {
-        return Quiebre::query()
+    ): Builder {
+        return Quiebre::delPeriodo($ano)
             ->with('cliente')
             ->where('id_usuario', $idUsuario)
-            ->whereYear('fecha_registro', $ano)
             ->when(
                 $estado !== null,
                 static fn ($query) => $query->where('estado', $estado),
-            )
-            ->orderByDesc('fecha_registro')
-            ->get();
+            );
     }
 }
