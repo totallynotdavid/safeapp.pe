@@ -39,31 +39,7 @@
 
                     <div class="layout__content-slot">
                         <main id="app-shell-main" class="app-shell-main">
-                            @if (session('status') || session('error'))
-                                <div class="toast-viewport" data-position="bottom-end" aria-label="Notificaciones">
-                                    @foreach ([['type' => 'info', 'body' => session('status')], ['type' => 'error', 'body' => session('error')]] as $toast)
-                                        @if ($toast['body'])
-                                            <div class="toast-wrapper" data-toast-wrapper>
-                                                <div class="toast-wrapper__inner">
-                                                    <div class="toast" data-type="{{ $toast['type'] }}"
-                                                        role="{{ $toast['type'] === 'error' ? 'alert' : 'status' }}"
-                                                        aria-live="{{ $toast['type'] === 'error' ? 'assertive' : 'polite' }}" aria-atomic="true">
-                                                        <div class="toast__inner">
-                                                            <div class="toast__content">{{ $toast['body'] }}</div>
-                                                            <div class="toast__end">
-                                                                <button type="button" class="button ghost sm" data-variant="ghost" data-size="sm"
-                                                                    data-icon-only="true" data-toast-dismiss aria-label="Cerrar notificación">
-                                                                    <span class="button__content" aria-hidden="true"><span class="button__icon"><x-ui.icon name="x-mark" size="sm" /></span></span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                </div>
-                            @endif
+                            @include('partials.avisos')
 
                             @yield('content')
                         </main>
