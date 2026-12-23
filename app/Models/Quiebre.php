@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Transicionable;
 use Database\Factories\QuiebreFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -51,6 +52,8 @@ class Quiebre extends Model
 {
     /** @use HasFactory<QuiebreFactory> */
     use HasFactory;
+
+    use Transicionable;
 
     public const ESTADOS = ['PENDIENTE', 'ATENDIDO', 'PROCESANDO', 'DEVUELTO'];
 

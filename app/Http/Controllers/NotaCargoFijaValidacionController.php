@@ -44,13 +44,15 @@ class NotaCargoFijaValidacionController extends Controller
     ): RedirectResponse {
         // A case already ruled on is not re-ruled, so a second validador cannot
         // silently replace the first one's decision.
-        abort_unless($ncFija->esEditable(), 403);
-
-        $ncFija->validacion = $request->string('validacion')->toString();
-        $ncFija->comentario_validador = $request->string('comentario_validador')->toString();
-        $ncFija->id_validador = $agente->id_usuario;
-        $ncFija->fecha_validacion = now()->toDateString();
-        $ncFija->save();
+        abort_unless($ncFija->transicionar(
+            static fn (NcFija $cargo): bool => $cargo->esEditable(),
+            static function (NcFija $cargo) use ($request, $agente): void {
+                $cargo->validacion = $request->string('validacion')->toString();
+                $cargo->comentario_validador = $request->string('comentario_validador')->toString();
+                $cargo->id_validador = $agente->id_usuario;
+                $cargo->fecha_validacion = now()->toDateString();
+            },
+        ), 403);
 
         return redirect()
             ->route('notas-cargo.fija.validacion.index')

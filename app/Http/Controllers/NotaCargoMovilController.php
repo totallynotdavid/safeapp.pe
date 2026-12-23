@@ -92,7 +92,10 @@ class NotaCargoMovilController extends Controller
     {
         Gate::authorize('update', $ncMovil);
 
-        $ncMovil->fill($request->atributos())->save();
+        abort_unless($ncMovil->transicionar(
+            static fn (NcMovil $cargo): bool => $cargo->esEditable(),
+            static fn (NcMovil $cargo) => $cargo->fill($request->atributos()),
+        ), 403);
 
         return redirect()
             ->route('notas-cargo.movil.index')

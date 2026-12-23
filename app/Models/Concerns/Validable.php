@@ -7,6 +7,8 @@ namespace App\Models\Concerns;
  */
 trait Validable
 {
+    use Transicionable;
+
     public const VALIDACION_PENDIENTE = 'PENDIENTE';
 
     public const VALIDACION_PROCEDE = 'PROCEDE';

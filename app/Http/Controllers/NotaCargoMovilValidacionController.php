@@ -45,17 +45,19 @@ class NotaCargoMovilValidacionController extends Controller
     ): RedirectResponse {
         // A case already ruled on is not re-ruled, so a second validador cannot
         // silently replace the first one's decision.
-        abort_unless($ncMovil->esEditable(), 403);
-
-        $ncMovil->fill([
-            'q_lineas' => $request->integer('q_lineas'),
-            'cargo_fijo' => $request->string('cargo_fijo')->toString(),
-        ]);
-        $ncMovil->validacion = $request->string('validacion')->toString();
-        $ncMovil->comentario_validador = $request->string('comentario_validador')->toString();
-        $ncMovil->id_validador = $agente->id_usuario;
-        $ncMovil->fecha_validacion = now()->toDateString();
-        $ncMovil->save();
+        abort_unless($ncMovil->transicionar(
+            static fn (NcMovil $cargo): bool => $cargo->esEditable(),
+            static function (NcMovil $cargo) use ($request, $agente): void {
+                $cargo->fill([
+                    'q_lineas' => $request->integer('q_lineas'),
+                    'cargo_fijo' => $request->string('cargo_fijo')->toString(),
+                ]);
+                $cargo->validacion = $request->string('validacion')->toString();
+                $cargo->comentario_validador = $request->string('comentario_validador')->toString();
+                $cargo->id_validador = $agente->id_usuario;
+                $cargo->fecha_validacion = now()->toDateString();
+            },
+        ), 403);
 
         return redirect()
             ->route('notas-cargo.movil.validacion.index')

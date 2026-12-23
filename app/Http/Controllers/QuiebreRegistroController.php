@@ -96,7 +96,10 @@ class QuiebreRegistroController extends Controller
     ): RedirectResponse {
         Gate::authorize('update', $quiebre);
 
-        $quiebre->fill($request->atributos())->save();
+        abort_unless($quiebre->transicionar(
+            static fn (Quiebre $actual): bool => $actual->esEditable(),
+            static fn (Quiebre $actual) => $actual->fill($request->atributos()),
+        ), 403);
 
         return redirect()
             ->route('quiebres.registro.index')

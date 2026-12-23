@@ -114,7 +114,10 @@ class NotaCargoFijaController extends Controller
     ): RedirectResponse {
         Gate::authorize('update', $ncFija);
 
-        $ncFija->fill($request->atributos())->save();
+        abort_unless($ncFija->transicionar(
+            static fn (NcFija $cargo): bool => $cargo->esEditable(),
+            static fn (NcFija $cargo) => $cargo->fill($request->atributos()),
+        ), 403);
 
         return redirect()
             ->route('notas-cargo.fija.index')
