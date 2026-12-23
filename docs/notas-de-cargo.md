@@ -16,6 +16,11 @@ case, and the check is `NcMovil::esValidado`. The `Validable` trait in
 [`app/Models/Concerns/`](../app/Models/Concerns/) owns the validation constants
 and the two state questions, `esEditable` and `esValidado`, for both productos.
 
+A write that depends on the case's state goes through `transicionar`, from the
+`Transicionable` trait. It locks the row, asks the question again, and saves
+only if the answer still holds. Registro, validación, and liquidación writes use
+it, and so does the registrant's edit of an avería.
+
 `nc_movil` and `nc_fija` have different `estado` vocabularies. `NcMovil` and
 `NcFija` each declare their own list.
 
