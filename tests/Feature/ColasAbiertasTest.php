@@ -52,12 +52,14 @@ class ColasAbiertasTest extends TestCase
         ]);
         $anterior = ['zonal_telefonica' => $tienda->id_tienda, 'fecha_registro' => now()->subYear()];
         Quiebre::factory()->deRuc('20111111111')->estado('PENDIENTE')->create($anterior);
+        Quiebre::factory()->deRuc('20222222222')->estado('DEVUELTO')->create($anterior);
         Quiebre::factory()->deRuc('20999999999')->estado('ATENDIDO')->create($anterior);
 
         $this
             ->actingAs($validador)
             ->get(route('quiebres.validacion.index'))
             ->assertSee('20111111111')
+            ->assertSee('20222222222')
             ->assertDontSee('20999999999');
     }
 

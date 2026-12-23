@@ -58,6 +58,9 @@ class Quiebre extends Model
 
     public const ESTADOS = ['PENDIENTE', 'ATENDIDO', 'PROCESANDO', 'DEVUELTO'];
 
+    // Still needs someone's attention, so it stays listed after its year ends.
+    public const ESTADOS_ABIERTOS = ['PENDIENTE', 'PROCESANDO', 'DEVUELTO'];
+
     public const ESTADOS_EDITABLES = ['PENDIENTE', 'PROCESANDO'];
 
     public const SERVICIOS = ['FIJA', 'MOVIL'];
@@ -148,7 +151,7 @@ class Quiebre extends Model
                     ->whereYear('fecha_registro', $ano)
                     ->orWhere(static function (Builder $abiertos) use ($ano): void {
                         $abiertos
-                            ->whereIn('estado', self::ESTADOS_EDITABLES)
+                            ->whereIn('estado', self::ESTADOS_ABIERTOS)
                             ->whereYear('fecha_registro', '<', $ano);
                     });
             });
