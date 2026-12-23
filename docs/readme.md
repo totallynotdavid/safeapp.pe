@@ -15,7 +15,8 @@
    customer visibility, and passwords.
 8. [Reports](reports.md): the spreadsheet exports.
 9. [Schema](schema.md): the tables and the models behind them.
-10. [Production data cutover](cutover.md): load a legacy production export into
+10. [Production deploy](deploy.md): the server, `.env`, and the release steps.
+11. [Production data cutover](cutover.md): load a legacy production export into
     the current schema.
 
 For code changes, see [Contributing](../.github/contributing.md).
