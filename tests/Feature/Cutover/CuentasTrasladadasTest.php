@@ -47,6 +47,24 @@ class CuentasTrasladadasTest extends CutoverTestCase
         $this->assertDatabaseMissing('usuario', ['clave' => $md5]);
     }
 
+    public function test_a_shared_username_stays_with_the_active_account(): void
+    {
+        foreach ([1 => ['jperez', 0], 2 => ['JPEREZ', 1], 3 => ['jpérez', 1]] as $id => [$nombre, $estado]) {
+            $this->usuarioLegado($id);
+            DB::connection('legacy')
+                ->table('usuario')
+                ->where('id_usuario', $id)
+                ->update(['usuario' => $nombre, 'estado' => $estado]);
+        }
+
+        $this->transformar();
+
+        $this->assertSame(
+            [1 => 'jperez-1', 2 => 'JPEREZ', 3 => 'jpérez-3'],
+            Usuario::query()->orderBy('id_usuario')->pluck('usuario', 'id_usuario')->all(),
+        );
+    }
+
     public function test_the_role_for_a_retired_module_does_not_arrive(): void
     {
         // BACK OFFICE AVANZADO holds no users and no grants in production. It

@@ -106,7 +106,10 @@ several times. It decodes only while the result stays valid UTF-8 and otherwise
 returns the original text, so a value is never half repaired.
 
 **Accounts and permisos.** Roles are copied, except the role of the retired
-back-office module. Passwords are not copied. `menu` and `respuesta` are seeded
+back-office module. Passwords are not copied. Usernames are unique here and were
+not in legacy. When accounts share one, ignoring case and accents, an active
+account keeps it, then the oldest, and the others get `-<id>` appended. The
+summary counts them. `menu` and `respuesta` are seeded
 with legacy's ids rather than copied, so a grant still points at the same
 screen, and `menu` carries `permiso` keys in place of the legacy `url`. A grant
 is dropped when it names a deleted user, a menu that never existed, or a screen
